@@ -8,7 +8,6 @@ public class WeaponController : MonoBehaviour
     private List<WeaponSO> equippedWeapons = new List<WeaponSO>();
     private Dictionary<WeaponSO, float> fireTimers = new Dictionary<WeaponSO, float>();
     private PlayerStats stats;
-
     [Header("Weapon Slots (child transforms around player)")]
     public List<Transform> weaponSlots;
 
@@ -67,6 +66,7 @@ public class WeaponController : MonoBehaviour
 
     private void Fire(WeaponSO weapon, Transform spawnPoint)
     {
+        float projectileAmount = weapon.projectileAmount;
         Enemy target = GetNearestEnemy();
         if (target == null) return;
 
@@ -74,24 +74,35 @@ public class WeaponController : MonoBehaviour
 
         // Rotate the spawn point (weapon sprite) to face the target
         spawnPoint.right = dir; // assumes the sprite points "up"
-
-        Projectile proj = Instantiate(
-            weapon.projectilePrefab,
-            spawnPoint.GetChild(0).transform.position,
-            Quaternion.identity
+        for (int i = 0; i < projectileAmount; i++)
+        {
+            Projectile proj = Instantiate(
+    weapon.projectilePrefab,
+    spawnPoint.GetChild(0).transform.position,
+    Quaternion.identity
         );
 
-        // Make projectile face the same direction as weapon
-        proj.transform.right = dir;
+            // Make projectile face the same direction as weapon
+            proj.transform.right = dir;
 
-        float finalDamage = weapon.damage * stats.damageMultiplier;
+            float finalDamage = weapon.damage * stats.damageMultiplier;
 
-        proj.Initialize(
-            finalDamage,
-            weapon.projectileSpeed,
-            weapon.range,
-            dir
-        );
+            proj.Initialize(
+                finalDamage,
+                weapon.pierce,
+                weapon.inaccuracy,
+                weapon.speed,
+                weapon.range,
+                weapon.size,
+                weapon.explosionSize,
+                weapon.explosionDamage,
+                weapon.explosionDuration,
+                weapon.explosive,
+                weapon.explosionPrefab,
+                dir
+            );
+
+        }
     }
 
     private Enemy GetNearestEnemy()

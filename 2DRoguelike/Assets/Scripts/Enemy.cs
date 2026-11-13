@@ -12,7 +12,8 @@ public class Enemy : MonoBehaviour
     public float currentHealth;
     private GameObject player;
     private Rigidbody2D rb;
-
+    public float iTime = 0;
+    public float iTimeDuration = 1;
     [Header("XP")]
     public GameObject xpOrbPrefab;
     public int xpValue = 1;
@@ -52,6 +53,7 @@ public class Enemy : MonoBehaviour
 
     void FixedUpdate()
     {
+        iTime += Time.deltaTime;
         if (behavior != null)
         {
             behavior.Tick();
@@ -61,7 +63,6 @@ public class Enemy : MonoBehaviour
         {
             player = GameObject.FindGameObjectWithTag("Player");
         }
-
         DefaultMovement();
     }
 
@@ -72,12 +73,19 @@ public class Enemy : MonoBehaviour
         Vector2 direction = (player.transform.position - transform.position).normalized;
         rb.MovePosition(rb.position + direction * data.moveSpeed * Time.fixedDeltaTime);
     }
-
+    int death = 0;
     public void TakeDamage(float damage)
     {
-        currentHealth -= damage;
-        if (currentHealth <= 0f)
-            Die();
+        
+            currentHealth -= damage;
+            if (currentHealth <= 0f)
+        {
+            death += 1;
+            if (death == 1)
+            {
+                Die();
+            }
+        }
     }
 
     void Die()
@@ -106,7 +114,6 @@ public class Enemy : MonoBehaviour
                 wave.EndRound();
             }
         }
-
         Destroy(gameObject);
     }
 
