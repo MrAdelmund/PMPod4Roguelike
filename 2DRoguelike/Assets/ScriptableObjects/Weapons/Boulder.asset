@@ -14,14 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponName: Boulder
   sprite: {fileID: -5177388603050735206, guid: 71ebafeef3c03457483266a33ab2b270, type: 3}
-  damage: 100
+  minDamage: 150
+  maxDamage: 200
   pierce: 100
+  projectileLifetime: 5
   projectileAmount: 1
   inaccuracy: 0
   fireRate: 0.25
-  speed: 5
-  range: 25
-  size: 1.5
+  minSpeed: 7.5
+  maxSpeed: 7.5
+  range: 20
+  minSize: 0.5
+  maxSize: 0.5
   explosive: 0
   homing: 0
   explosionSize: 1

@@ -2,27 +2,29 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
-    public float damage;
+    public float FinalDamage;
     public float pierce;
+    public float projectileLifetime;
     public float inaccuracy;
     public float explosionDamage;
-    private float speed;
+    private float FinalSpeed;
     private float range;
-    private float size;
+    private float FinalSize;
     private float explosionSize;
     private float explosionDuration;
     private bool explosive;
     private bool homing;
     private Vector2 startPosition;
     public GameObject explosionPrefab;
-    public void Initialize(float damage, float pierce, float inaccuracy, float speed, float range, float size, float explosionSize, float explosionDamage, float explosionDuration, bool explosive, GameObject explosionPrefab, Vector2 direction)
+    public void Initialize(float FinalDamage, float pierce, float projectileLifetime, float inaccuracy, float FinalSpeed, float range, float FinalSize, float explosionSize, float explosionDamage, float explosionDuration, bool explosive, GameObject explosionPrefab, Vector2 direction)
     {
-        this.damage = damage;
+        this.FinalDamage = FinalDamage;
         this.pierce = pierce;
+        this.projectileLifetime = projectileLifetime;
         this.inaccuracy = inaccuracy;
-        this.speed = speed;
+        this.FinalSpeed = FinalSpeed;
         this.range = range;
-        this.size = size;
+        this.FinalSize = FinalSize;
         this.explosionSize = explosionSize;
         this.explosionDamage = explosionDamage;
         this.explosive = explosive;
@@ -31,17 +33,18 @@ public class Projectile : MonoBehaviour
         startPosition = transform.position;
         direction.x += Random.Range(-inaccuracy, inaccuracy);
         direction.y += Random.Range(-inaccuracy, inaccuracy);
-        GetComponent<Transform>().localScale = new Vector3(size, size, 1);
-        GetComponent<Rigidbody2D>().velocity = direction.normalized * speed;
+        GetComponent<Transform>().localScale = new Vector3(FinalSize, FinalSize, 1);
+        GetComponent<Rigidbody2D>().velocity = direction.normalized * FinalSpeed;
+    }
+    void Start()
+    {
+
+        Destroy(gameObject, projectileLifetime);
     }
     void Update()
     {
         //Homing under construction
         //Ray2D targetingLine = new Ray2D(transform.position, );
-        if (Vector2.Distance(startPosition, transform.position) >= range)
-        {
-            Destroy(gameObject);
-        }
     }
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -55,7 +58,7 @@ public class Projectile : MonoBehaviour
                 blast.GetComponent<ExplosionDamage>().explosionDamage = explosionDamage;
                 Destroy(blast, explosionDuration);
             }
-            enemy.TakeDamage(damage);
+            enemy.TakeDamage(FinalDamage);
             pierce--;
             if (pierce < 0)
             {

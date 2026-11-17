@@ -8512,6 +8512,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d1d9d174277c1dc4caf51a42557e05a0, type: 2}
   - {fileID: 11400000, guid: 02192158f93547241b9f6c274bf9c4f7, type: 2}
   - {fileID: 11400000, guid: 549dd3b4c903c6c4380e5d3725489dec, type: 2}
+  - {fileID: 11400000, guid: 0e4fb4a8c536d25428e211979f1910e1, type: 2}
+  - {fileID: 11400000, guid: 7b1df3d47fad9a04d91749ad0bccbfbf, type: 2}
+  - {fileID: 11400000, guid: ff7006b8bd53e1c49b1a2410a6def824, type: 2}
   relicPool:
   - {fileID: 11400000, guid: bcd3e897590ed8e43966231aea95ea07, type: 2}
   - {fileID: 11400000, guid: 9478f652d47cb6a40a207d123c910fe3, type: 2}

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
 
 [RequireComponent(typeof(PlayerStats))]
 public class WeaponController : MonoBehaviour
@@ -23,8 +24,9 @@ public class WeaponController : MonoBehaviour
             WeaponSO weapon = equippedWeapons[i];
             fireTimers[weapon] += Time.deltaTime;
             float interval = 1f / weapon.fireRate;
-
-            if (fireTimers[weapon] >= interval)
+            Enemy target = GetNearestEnemy();
+            if (target == null) return;
+            if (fireTimers[weapon] >= interval && Vector2.Distance(transform.position, target.transform.position) <= weapon.range)
             {
                 // Pass the corresponding slot as the spawn point
                 Fire(weapon, i < weaponSlots.Count ? weaponSlots[i] : transform);
@@ -69,7 +71,6 @@ public class WeaponController : MonoBehaviour
         float projectileAmount = weapon.projectileAmount;
         Enemy target = GetNearestEnemy();
         if (target == null) return;
-
         Vector2 dir = (target.transform.position - spawnPoint.GetChild(0).transform.position).normalized;
 
         // Rotate the spawn point (weapon sprite) to face the target
@@ -84,16 +85,17 @@ public class WeaponController : MonoBehaviour
 
             // Make projectile face the same direction as weapon
             proj.transform.right = dir;
-
-            float finalDamage = weapon.damage * stats.damageMultiplier;
-
+            float FinalDamage = Random.Range(weapon.minDamage, weapon.maxDamage) * stats.damageMultiplier;
+            float FinalSize = Random.Range(weapon.minSize, weapon.maxSize);
+            float FinalSpeed = Random.Range(weapon.minSpeed, weapon.maxSpeed);
             proj.Initialize(
-                finalDamage,
+                FinalDamage,
                 weapon.pierce,
+                weapon.projectileLifetime,
                 weapon.inaccuracy,
-                weapon.speed,
+                FinalSpeed,
                 weapon.range,
-                weapon.size,
+                FinalSize,
                 weapon.explosionSize,
                 weapon.explosionDamage,
                 weapon.explosionDuration,

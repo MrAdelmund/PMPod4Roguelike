@@ -20,4 +20,4 @@ MonoBehaviour:
   damageMultiplier: 1
   regenInterval: 5
   regenAmount: 0
-  startingWeapon: {fileID: 11400000, guid: d7e0558d77fbc7b49bb72eef771c2310, type: 2}
+  startingWeapon: {fileID: 11400000, guid: 09769c51ff1d92d42a8e2a31ba3e2351, type: 2}

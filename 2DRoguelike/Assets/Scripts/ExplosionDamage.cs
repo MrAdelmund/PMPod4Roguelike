@@ -15,7 +15,6 @@ public class ExplosionDamage : MonoBehaviour
                 Debug.Log(explosionDamage);
                 enemy.TakeDamage(explosionDamage);
                 enemy.iTime = 0;
-                enemy.iTime = 0;
             }
             else
             {
