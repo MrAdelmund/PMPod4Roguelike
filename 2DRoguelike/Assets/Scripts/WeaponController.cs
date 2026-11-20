@@ -101,6 +101,7 @@ public class WeaponController : MonoBehaviour
                 weapon.explosionDuration,
                 weapon.explosive,
                 weapon.explosionPrefab,
+                weapon.projectileSprite,
                 dir
             );
 

@@ -32,4 +32,5 @@ MonoBehaviour:
   explosionDamage: 50
   explosionDuration: 0.1
   projectilePrefab: {fileID: 4493983500933458435, guid: 72657a49539485043bc7fe7af565a4a5, type: 3}
+  projectileSprite: {fileID: -2413806693520163455, guid: ebe73ca9363db456bacf42c025bb4847, type: 3}
   explosionPrefab: {fileID: 5104318306700305368, guid: 3b0c9cbb6a2755741a7513698a6122e4, type: 3}

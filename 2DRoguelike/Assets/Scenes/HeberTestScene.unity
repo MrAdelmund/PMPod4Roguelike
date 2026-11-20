@@ -2284,6 +2284,7 @@ MonoBehaviour:
   regenInterval: 0
   regenAmount: 0
   regenTimer: 0
+  shotSpeed: 0
 --- !u!114 &971623098
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8498,6 +8499,7 @@ MonoBehaviour:
   playerCurrency: {fileID: 971623099}
   weaponInventory: {fileID: 971623098}
   playerStats: {fileID: 971623097}
+  projectile: {fileID: 0}
   shopPanel: {fileID: 734911497}
   statContainer: {fileID: 1043751115}
   weaponContainer: {fileID: 1492352697}

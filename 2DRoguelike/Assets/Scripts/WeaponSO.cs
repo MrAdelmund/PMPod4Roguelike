@@ -27,5 +27,6 @@ public class WeaponSO : ScriptableObject
     public float explosionDuration = 0.1f;
     [Header("Prefabs")]
     public Projectile projectilePrefab;
+    public Sprite projectileSprite;
     public GameObject explosionPrefab;
 }

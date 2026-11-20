@@ -16,7 +16,8 @@ public class Projectile : MonoBehaviour
     private bool homing;
     private Vector2 startPosition;
     public GameObject explosionPrefab;
-    public void Initialize(float FinalDamage, float pierce, float projectileLifetime, float inaccuracy, float FinalSpeed, float range, float FinalSize, float explosionSize, float explosionDamage, float explosionDuration, bool explosive, GameObject explosionPrefab, Vector2 direction)
+    public Sprite projectileSprite;
+    public void Initialize(float FinalDamage, float pierce, float projectileLifetime, float inaccuracy, float FinalSpeed, float range, float FinalSize, float explosionSize, float explosionDamage, float explosionDuration, bool explosive, GameObject explosionPrefab, Sprite projectileSprite, Vector2 direction)
     {
         this.FinalDamage = FinalDamage;
         this.pierce = pierce;
@@ -29,10 +30,12 @@ public class Projectile : MonoBehaviour
         this.explosionDamage = explosionDamage;
         this.explosive = explosive;
         this.explosionPrefab = explosionPrefab;
+        this.projectileSprite = projectileSprite;
         this.explosionDuration = explosionDuration;
         startPosition = transform.position;
         direction.x += Random.Range(-inaccuracy, inaccuracy);
         direction.y += Random.Range(-inaccuracy, inaccuracy);
+        GetComponent<SpriteRenderer>().sprite = projectileSprite;
         GetComponent<Transform>().localScale = new Vector3(FinalSize, FinalSize, 1);
         GetComponent<Rigidbody2D>().velocity = direction.normalized * FinalSpeed;
     }

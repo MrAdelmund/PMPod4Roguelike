@@ -1,13 +1,15 @@
 using UnityEngine;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using TMPro;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class Enemy : MonoBehaviour
 {
     public static List<Enemy> ActiveEnemies = new List<Enemy>();
 
-    private EnemySO data;
+    public EnemySO data;
     private EnemyBehavior behavior;
     public float currentHealth;
     private GameObject player;
@@ -16,6 +18,7 @@ public class Enemy : MonoBehaviour
     public float iTimeDuration = 1;
     [Header("XP")]
     public GameObject xpOrbPrefab;
+    public Canvas damageNumberPrefab;
     public int xpValue = 1;
     public int goldValue = 1;
     public GameObject goldOrbPrefab;
@@ -76,7 +79,8 @@ public class Enemy : MonoBehaviour
     int death = 0;
     public void TakeDamage(float damage)
     {
-        
+        Canvas damageTaken = Instantiate(damageNumberPrefab, transform.position, Quaternion.identity);
+        damageTaken.GetComponentInChildren<TextMeshProUGUI>().text = $"{Mathf.Round(damage*10)/10}";
             currentHealth -= damage;
             if (currentHealth <= 0f)
         {
