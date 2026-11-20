@@ -1,7 +1,8 @@
 using System.Collections.Generic;
+using System.Runtime.ConstrainedExecution;
+using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
 
 [RequireComponent(typeof(PlayerStats))]
 public class WeaponController : MonoBehaviour
@@ -9,6 +10,8 @@ public class WeaponController : MonoBehaviour
     private List<WeaponSO> equippedWeapons = new List<WeaponSO>();
     private Dictionary<WeaponSO, float> fireTimers = new Dictionary<WeaponSO, float>();
     private PlayerStats stats;
+    private float CritMult = 1;
+
     [Header("Weapon Slots (child transforms around player)")]
     public List<Transform> weaponSlots;
 
@@ -24,15 +27,24 @@ public class WeaponController : MonoBehaviour
             WeaponSO weapon = equippedWeapons[i];
             fireTimers[weapon] += Time.deltaTime;
             float interval = 1f / weapon.fireRate;
-            Enemy target = GetNearestEnemy();
-            if (target == null) return;
-            if (fireTimers[weapon] >= interval && Vector2.Distance(transform.position, target.transform.position) <= weapon.range)
+
+            if (fireTimers[weapon] >= interval * stats.shotSpeed)
             {
                 // Pass the corresponding slot as the spawn point
                 Fire(weapon, i < weaponSlots.Count ? weaponSlots[i] : transform);
                 fireTimers[weapon] = 0f;
             }
         }
+        var goPos = Camera.main.WorldToScreenPoint(target.position);
+        goPos.z = 0;
+        var mousePos = Input.mousePosition;
+        mousePos.z = 0;
+
+        var dist = Vector3.Distance(goPos, mousePos);
+        var dir = (mousePos - goPos).normalized;
+    
+
+       
     }
 
     public void RefreshWeapons(List<WeaponSO> weapons)
@@ -42,7 +54,7 @@ public class WeaponController : MonoBehaviour
         fireTimers.Clear();
         for (int i = 0; i < equippedWeapons.Count; i++)
         {
-            if(!fireTimers.ContainsKey(equippedWeapons[i]))
+            if (!fireTimers.ContainsKey(equippedWeapons[i]))
                 fireTimers.Add(equippedWeapons[i], 0f);
         }
 
@@ -65,66 +77,52 @@ public class WeaponController : MonoBehaviour
         }
     }
 
+    private void Crit()
+    {
+        // crit chance
+        if (stats.critChance >= UnityEngine.Random.Range(1f, 100f))
+        {
+            CritMult = 2;
+
+        }
+    }
 
     private void Fire(WeaponSO weapon, Transform spawnPoint)
     {
-        float projectileAmount = weapon.projectileAmount;
-        Enemy target = GetNearestEnemy();
-        if (target == null) return;
-        Vector2 dir = (target.transform.position - spawnPoint.GetChild(0).transform.position).normalized;
+        var goPos = Camera.main.WorldToScreenPoint(target.position);
+        goPos.z = 0;
+        var mousePos = Input.mousePosition;
+        mousePos.z = 0;
+        var dist = Vector3.Distance(goPos, mousePos);
+        var dir = (mousePos - goPos).normalized;
+        mousePos = Camera.main.ScreenToWorldPoint(mousePos);
+        mousePos.z = 0;
+        CritMult = 1;
+        Crit();
 
         // Rotate the spawn point (weapon sprite) to face the target
         spawnPoint.right = dir; // assumes the sprite points "up"
-        for (int i = 0; i < projectileAmount; i++)
-        {
-            Projectile proj = Instantiate(
-    weapon.projectilePrefab,
-    spawnPoint.GetChild(0).transform.position,
-    Quaternion.identity
+
+        Projectile proj = Instantiate(
+            weapon.projectilePrefab,
+            spawnPoint.GetChild(0).transform.position,
+            Quaternion.identity
         );
 
-            // Make projectile face the same direction as weapon
-            proj.transform.right = dir;
-            float FinalDamage = Random.Range(weapon.minDamage, weapon.maxDamage) * stats.damageMultiplier;
-            float FinalSize = Random.Range(weapon.minSize, weapon.maxSize);
-            float FinalSpeed = Random.Range(weapon.minSpeed, weapon.maxSpeed);
-            proj.Initialize(
-                FinalDamage,
-                weapon.pierce,
-                weapon.projectileLifetime,
-                weapon.inaccuracy,
-                FinalSpeed,
-                weapon.range,
-                FinalSize,
-                weapon.explosionSize,
-                weapon.explosionDamage,
-                weapon.explosionDuration,
-                weapon.explosive,
-                weapon.explosionPrefab,
-                weapon.projectileSprite,
-                dir
-            );
+        // Make projectile face the same direction as weapon
+        proj.transform.right = dir;
+       
+        float finalDamage = weapon.damage * stats.damageMultiplier * CritMult;
 
-        }
+        proj.Initialize(
+            finalDamage,
+            weapon.projectileSpeed,
+            weapon.range,
+            dir
+        );
+        
     }
-
-    private Enemy GetNearestEnemy()
-    {
-        Enemy closest = null;
-        float minDist = float.MaxValue;
-
-        foreach (Enemy e in Enemy.ActiveEnemies)
-        {
-            if (e == null) continue;
-
-            float d = Vector2.Distance(transform.position, e.transform.position);
-            if (d < minDist)
-            {
-                minDist = d;
-                closest = e;
-            }
-        }
-
-        return closest;
-    }
+    public Transform target;
+    float radiusInPixels = 150;
+   
 }

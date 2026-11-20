@@ -2867,6 +2867,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9deea8d48b0b0a7488f646f2b7e01157, type: 2}
   - {fileID: 11400000, guid: 670c16515cefdcd46bcc817c0531b0db, type: 2}
   - {fileID: 11400000, guid: e9c6670c1bb67a64aaf088824ebd72d4, type: 2}
+  - {fileID: 11400000, guid: d98d496adbf5e134a9d0d01f4326c527, type: 2}
+  - {fileID: 11400000, guid: 625b3227d9dbafa4d82842832824b85c, type: 2}
   playerStats: {fileID: 1741279969}
   upgradeUI: {fileID: 1272380302}
 --- !u!114 &1229276171
@@ -4714,8 +4716,10 @@ MonoBehaviour:
   damageMultiplier: 1
   regenInterval: 0
   regenAmount: 0
+  critChance: 0
   regenTimer: 0
   shotSpeed: 1
+  goldBoost: 1
 --- !u!114 &1741279970
 MonoBehaviour:
   m_ObjectHideFlags: 0
