@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using static UnityEngine.GraphicsBuffer;
+using TMPro;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class Enemy : MonoBehaviour
@@ -10,13 +12,17 @@ public class Enemy : MonoBehaviour
     public static List<Enemy> ActiveEnemies = new List<Enemy>();
     IAstarAI ai;
     private EnemySO data;
+
+    public EnemySO data;
     private EnemyBehavior behavior;
     public float currentHealth;
     private GameObject player;
     private Rigidbody2D rb;
-
+    public float iTime = 0;
+    public float iTimeDuration = 1;
     [Header("XP")]
     public GameObject xpOrbPrefab;
+    public Canvas damageNumberPrefab;
     public int xpValue = 1;
     public int goldValue = 1;
     public GameObject goldOrbPrefab;
@@ -55,6 +61,7 @@ public class Enemy : MonoBehaviour
 
     void FixedUpdate()
     {
+        iTime += Time.deltaTime;
         if (behavior != null)
         {
             behavior.Tick();
@@ -64,7 +71,6 @@ public class Enemy : MonoBehaviour
         {
             player = GameObject.FindGameObjectWithTag("Player");
         }
-
         DefaultMovement();
         if (player != null && ai != null) ai.destination = player.transform.position;
 
@@ -76,9 +82,29 @@ public class Enemy : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
-        currentHealth -= damage;
-        if (currentHealth <= 0f)
-            Die();
+        if (player == null) return;
+
+        Vector2 direction = (player.transform.position - transform.position).normalized;
+        rb.MovePosition(rb.position + direction * data.moveSpeed * Time.fixedDeltaTime);
+    }
+    int death = 0;
+    public void TakeDamage(float damage, bool critHit)
+    {
+        Canvas damageTaken = Instantiate(damageNumberPrefab, transform.position, Quaternion.identity);
+        damageTaken.GetComponentInChildren<TextMeshProUGUI>().text = $"{Mathf.Round(damage*10)/10}";
+        if (critHit)
+        {
+            damageTaken.GetComponentInChildren<FlashingText>().critHit = true;
+        }
+            currentHealth -= damage;
+            if (currentHealth <= 0f)
+        {
+            death += 1;
+            if (death == 1)
+            {
+                Die();
+            }
+        }
     }
 
     void Die()
@@ -107,7 +133,6 @@ public class Enemy : MonoBehaviour
                 wave.EndRound();
             }
         }
-
         Destroy(gameObject);
     }
 

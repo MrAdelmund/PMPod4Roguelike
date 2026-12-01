@@ -101,7 +101,7 @@ Rigidbody2D:
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDrag: 0
-  m_AngularDrag: 0.05
+  m_AngularDrag: 0
   m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -148,7 +148,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.5
+  m_Radius: 0.65
 --- !u!114 &4493983500933458435
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -161,4 +161,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91599990d3a3780409a0e8eb079d407f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 0
+  FinalDamage: 0
+  pierce: 0
+  projectileLifetime: 0
+  inaccuracy: 0
+  explosionDamage: 0
+  explosionPrefab: {fileID: 0}

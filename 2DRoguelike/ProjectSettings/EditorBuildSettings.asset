@@ -8,4 +8,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Original.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/HeberTestScene.unity
+    guid: 44574f5bf119a91469613c98df769665
+  - enabled: 1
+    path: Assets/Scenes/HeberTestScene2.unity
+    guid: 34f954933e9811d41af5ceef0f8fe8ac
   m_configObjects: {}

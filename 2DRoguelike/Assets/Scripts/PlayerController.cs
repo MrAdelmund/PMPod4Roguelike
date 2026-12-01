@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class TopDownIceMovement : MonoBehaviour
 {
@@ -65,6 +66,13 @@ public class TopDownIceMovement : MonoBehaviour
         if (collision.CompareTag("Ice"))
         {
             isOnIce = false;
+        }
+    }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(collision.tag == "portal")
+        {
+            SceneManager.LoadScene("HeberTestScene2");
         }
     }
 }

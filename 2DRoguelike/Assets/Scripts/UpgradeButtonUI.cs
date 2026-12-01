@@ -27,7 +27,7 @@ public class UpgradeButtonUI : MonoBehaviour
         iconImage.sprite = weapon.sprite;
         nameText.text = weapon.weaponName;
         descriptionText.text =
-            $"Damage: {weapon.damage}\nFire Rate: {weapon.fireRate}";
+            $"Damage: {weapon.minDamage}\nFire Rate: {weapon.fireRate}";
 
         button.onClick.RemoveAllListeners();
         button.onClick.AddListener(() => onClick.Invoke(weapon));
