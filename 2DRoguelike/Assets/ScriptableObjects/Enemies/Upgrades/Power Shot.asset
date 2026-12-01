@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 742bb278ab4f36748b829c79f95c9eb6, type: 3}
-  m_Name: Health Regen
+  m_Name: Power Shot
   m_EditorClassIdentifier: 
-  upgradeName: Unlcok Health Regen
-  description: Regain 5 health every 5 seconds
-  icon: {fileID: 21300000, guid: 4e00491a45a8fb24d91fcb870c0364fa, type: 3}
-  statType: 3
-  flatBonus: 5
-  percentBonus: 0
-  canStack: 0
-  maxStacks: 1
+  upgradeName: Power Shot
+  description: increases damage by a small amount
+  icon: {fileID: 21300000, guid: c0d8b661b3cc4204b9badf2aae3db20a, type: 3}
+  statType: 2
+  flatBonus: 0
+  percentBonus: 0.05
+  canStack: 1
+  maxStacks: 0

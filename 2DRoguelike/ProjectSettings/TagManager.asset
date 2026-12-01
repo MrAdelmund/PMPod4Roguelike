@@ -9,6 +9,11 @@ TagManager:
   - Ice
   - Fire
   - Lava
+  - Enemy
+  - player
+  - Fireball
+  - Bullet
+  - bullet
   layers:
   - Default
   - TransparentFX
@@ -18,7 +23,7 @@ TagManager:
   - UI
   - Boss
   - Boss Weapon
-  - 
+  - Player
   - 
   - 
   - 

@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 742bb278ab4f36748b829c79f95c9eb6, type: 3}
-  m_Name: Health
+  m_Name: Health Regen
   m_EditorClassIdentifier: 
-  upgradeName: Max Health
-  description: Increase max HP by 10
-  icon: {fileID: 21300000, guid: a87d25060d83fd84db19f4d01e646f68, type: 3}
-  statType: 0
-  flatBonus: 10
+  upgradeName: Unlock Health Regen
+  description: Regain 5 health every 5 seconds (Does not stack)
+  icon: {fileID: 21300000, guid: 4e00491a45a8fb24d91fcb870c0364fa, type: 3}
+  statType: 3
+  flatBonus: 5
   percentBonus: 0
-  canStack: 1
-  maxStacks: 0
+  canStack: 0
+  maxStacks: 1
