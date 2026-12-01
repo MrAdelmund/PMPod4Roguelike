@@ -24,8 +24,8 @@ public class BossAxe : MonoBehaviour
         anim = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
 
-        rb.velocity = direction * speed; // key change
-        Debug.Log("DIR: " + direction + " | VELOCITY: " + rb.velocity);
+        rb.linearVelocity = direction * speed; // key change
+        Debug.Log("DIR: " + direction + " | VELOCITY: " + rb.linearVelocity);
         oob = false;
     }
 
@@ -55,7 +55,7 @@ public class BossAxe : MonoBehaviour
         {
             anim.SetBool("embed", true);
 
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
             rb.bodyType = RigidbodyType2D.Kinematic; // stops physics movement
         }
     }

@@ -1,8 +1,10 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerStats : MonoBehaviour
 {
-    public PlayerClassSO playerClass;
+    public PlayerClassSO 
+        playerClass;
 
     [Header("Runtime Stats (Read Only)")]
     public float currentHealth;
@@ -80,6 +82,7 @@ public class PlayerStats : MonoBehaviour
                 goldBoost += upgrade.flatBonus;
                 goldBoost *= (1 + upgrade.percentBonus);
                 break;
+
         }
     }
 
@@ -88,7 +91,7 @@ public class PlayerStats : MonoBehaviour
         if (!dead) RegenHealth();
     }
 
-   private void RegenHealth()
+    private void RegenHealth()
     {
         regenTimer += Time.deltaTime;
 
@@ -104,12 +107,11 @@ public class PlayerStats : MonoBehaviour
     }
 
     public void TakeDamage(float damage)
-    {
+    {;
         currentHealth -= damage;
         if (currentHealth <= 0f)
         {
-            moveSpeed = 0f;
-            dead = true;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
     }
 }

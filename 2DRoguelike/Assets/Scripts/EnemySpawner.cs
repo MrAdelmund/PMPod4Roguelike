@@ -13,17 +13,17 @@ public class EnemySpawner : MonoBehaviour
     public List<EnemySO> tier3Enemies;
 
     [Header("Bosses")]
-    public EnemySO orkBossSO;
-    public EnemySO orkBossSO_V2;
+    public EnemySO BossSO;
+  
 
     [Header("Wave Scaling")]
     public int currentWave = 1;
 
     [Tooltip("Wave where tier 2 starts appearing")]
-    public int tier2StartWave = 3;
+    public int tier2StartWave = 2;
 
     [Tooltip("Wave where tier 3 starts appearing")]
-    public int tier3StartWave = 7;
+    public int tier3StartWave = 4;
 
     [Tooltip("Unfinished")]
     public List<int> bossWaves;
@@ -38,6 +38,9 @@ public class EnemySpawner : MonoBehaviour
     void Update()
     {
         spawnTimer += Time.deltaTime;
+        //this is where the timer is
+        //its dependent on the spawn rate
+        // so it cant be changed to be based on enemy count?
 
         if (spawnTimer >= 1f / spawnRate && !boss)
         {
@@ -49,7 +52,11 @@ public class EnemySpawner : MonoBehaviour
     void SpawnEnemy()
     {
         EnemySO enemyData = GetEnemyForCurrentWave();
+
+        if (enemyData == null) return; // Safety check in case a boss wave isn't wave 5
+
         spawnPos = GameObject.Find("Ground");
+
         Vector2 spawnPosition =
             (Vector2)spawnPos.GetComponent<Transform>().position +
             Random.insideUnitCircle.normalized * spawnRadius;
@@ -67,7 +74,7 @@ public class EnemySpawner : MonoBehaviour
         enemy.Initialize(enemyData, currentPlayer);
     }
 
-    EnemySO GetEnemyForCurrentWave()
+    EnemySO GetEnemyForCurrentWave() 
     {
         currentWave = GetComponent<WaveManager>().currentWave;
 
@@ -76,12 +83,10 @@ public class EnemySpawner : MonoBehaviour
             boss = true;
             switch (currentWave)
             {
-                case 10:
-                    return orkBossSO;
+                case 5:
+                    return BossSO;
 
-                case 20:
-                    return orkBossSO_V2;
-            }
+            } 
         }
 
         // Determine tier weights based on wave
@@ -107,6 +112,8 @@ public class EnemySpawner : MonoBehaviour
             return GetWeightedEnemy(tier2Enemies);
 
         return GetWeightedEnemy(tier3Enemies);
+
+      
     }
 
     EnemySO GetWeightedEnemy(List<EnemySO> pool)
