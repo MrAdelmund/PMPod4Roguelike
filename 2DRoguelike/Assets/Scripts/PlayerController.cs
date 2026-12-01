@@ -35,11 +35,4 @@ public class PlayerController : MonoBehaviour
 
         rb.MovePosition(targetPosition);
     }
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if(collision.tag == "portal")
-        {
-            SceneManager.LoadScene("HeberTestScene2");
-        }
-    }
 }
