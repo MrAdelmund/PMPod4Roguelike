@@ -148,5 +148,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   switchTime: 0.1
-  normal: {r: 1, g: 0.5294118, b: 0, a: 127}
-  flash: {r: 1, g: 0.6784314, b: 0.31764707, a: 127}
+  normal: {r: 1, g: 0.5294118, b: 0, a: 0.49803922}
+  flash: {r: 1, g: 0.6784314, b: 0.31764707, a: 0.49803922}
+  critHit: 0
+  crit: {r: 1, g: 0.28782457, b: 0, a: 0.49803922}
+  critFlash: {r: 1, g: 0.4445061, b: 0.2216981, a: 0.49803922}

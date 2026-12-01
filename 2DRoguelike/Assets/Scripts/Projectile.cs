@@ -1,9 +1,13 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
     public float FinalDamage;
     public float pierce;
+    public float FinalCritChance;
+    public float FinalCritMult;
+    public bool critHit;
     public float projectileLifetime;
     public float inaccuracy;
     public float explosionDamage;
@@ -17,10 +21,12 @@ public class Projectile : MonoBehaviour
     private Vector2 startPosition;
     public GameObject explosionPrefab;
     public Sprite projectileSprite;
-    public void Initialize(float FinalDamage, float pierce, float projectileLifetime, float inaccuracy, float FinalSpeed, float range, float FinalSize, float explosionSize, float explosionDamage, float explosionDuration, bool explosive, GameObject explosionPrefab, Sprite projectileSprite, Vector2 direction)
+    public void Initialize(float FinalDamage, float pierce, float FinalCritChance, float FinalCritMult, float projectileLifetime, float inaccuracy, float FinalSpeed, float range, float FinalSize, float explosionSize, float explosionDamage, float explosionDuration, bool explosive, GameObject explosionPrefab, Sprite projectileSprite, Vector2 direction)
     {
         this.FinalDamage = FinalDamage;
         this.pierce = pierce;
+        this.FinalCritChance = FinalCritChance;
+        this.FinalCritMult = FinalCritMult;
         this.projectileLifetime = projectileLifetime;
         this.inaccuracy = inaccuracy;
         this.FinalSpeed = FinalSpeed;
@@ -54,14 +60,25 @@ public class Projectile : MonoBehaviour
         Enemy enemy = other.GetComponent<Enemy>();
         if (enemy != null)
         {
+            if(FinalCritChance >= Random.Range(0, 100))
+            {
+                FinalDamage *= FinalCritMult;
+                critHit = true;
+            }
+            else
+            {
+                critHit = false;
+            }
             if (explosive)
             {
                 GameObject blast = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
                 blast.transform.localScale = new Vector3(explosionSize, explosionSize, 1);
                 blast.GetComponent<ExplosionDamage>().explosionDamage = explosionDamage;
+                blast.GetComponent<ExplosionDamage>().critChance = FinalCritChance;
+                blast.GetComponent<ExplosionDamage>().critMult = FinalCritMult;
                 Destroy(blast, explosionDuration);
             }
-            enemy.TakeDamage(FinalDamage);
+            enemy.TakeDamage(FinalDamage, critHit);
             pierce--;
             if (pierce < 0)
             {

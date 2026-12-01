@@ -8,6 +8,7 @@ public enum PlayerStatType
     HealthRegen,
     ShotSpeed,
     CritChance,
+    CritMult,
     GoldBoost
 }
 

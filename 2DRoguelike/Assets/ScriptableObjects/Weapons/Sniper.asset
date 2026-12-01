@@ -17,10 +17,12 @@ MonoBehaviour:
   minDamage: 245
   maxDamage: 255
   pierce: 3
+  critChance: 33.333332
+  critMult: 2
   projectileLifetime: 5
   projectileAmount: 1
   inaccuracy: 0
-  fireRate: 0.25
+  fireRate: 0.33333334
   minSpeed: 15
   maxSpeed: 15
   range: 100

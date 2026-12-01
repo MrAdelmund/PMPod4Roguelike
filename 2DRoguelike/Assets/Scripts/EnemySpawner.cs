@@ -30,7 +30,7 @@ public class EnemySpawner : MonoBehaviour
 
     [Header("References")]
     public GameObject player;
-    public Transform spawnPos;
+    public GameObject spawnPos;
 
     private float spawnTimer;
     public bool boss = false;
@@ -49,9 +49,9 @@ public class EnemySpawner : MonoBehaviour
     void SpawnEnemy()
     {
         EnemySO enemyData = GetEnemyForCurrentWave();
-
+        spawnPos = GameObject.Find("Ground");
         Vector2 spawnPosition =
-            (Vector2)spawnPos.position +
+            (Vector2)spawnPos.GetComponent<Transform>().position +
             Random.insideUnitCircle.normalized * spawnRadius;
 
         GameObject currentPlayer = GameObject.FindGameObjectWithTag("Player");

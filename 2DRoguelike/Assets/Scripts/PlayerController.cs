@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerController : MonoBehaviour
@@ -33,5 +34,12 @@ public class PlayerController : MonoBehaviour
         targetPosition.y = Mathf.Clamp(targetPosition.y, minBounds.y, maxBounds.y);
 
         rb.MovePosition(targetPosition);
+    }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(collision.tag == "portal")
+        {
+            SceneManager.LoadScene("HeberTestScene2");
+        }
     }
 }

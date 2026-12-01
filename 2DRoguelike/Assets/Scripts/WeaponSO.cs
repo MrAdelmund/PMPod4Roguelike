@@ -11,6 +11,8 @@ public class WeaponSO : ScriptableObject
     public float minDamage = 10f;
     public float maxDamage = 20f;
     public float pierce;
+    public float critChance;
+    public float critMult;
     public float projectileLifetime = 5f; //how many seconds a bullet lasts before despawning
     public float projectileAmount;
     public float inaccuracy;

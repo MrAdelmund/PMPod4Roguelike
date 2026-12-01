@@ -17,6 +17,8 @@ MonoBehaviour:
   minDamage: 150
   maxDamage: 200
   pierce: 100
+  critChance: 10
+  critMult: 1.5
   projectileLifetime: 5
   projectileAmount: 1
   inaccuracy: 0
@@ -24,8 +26,8 @@ MonoBehaviour:
   minSpeed: 7.5
   maxSpeed: 7.5
   range: 20
-  minSize: 0.5
-  maxSize: 0.5
+  minSize: 1
+  maxSize: 1
   explosive: 0
   homing: 0
   explosionSize: 1

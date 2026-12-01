@@ -12,6 +12,7 @@ public class PlayerStats : MonoBehaviour
     public float regenInterval;
     public float regenAmount;
     public float critChance;
+    public float critMult;
     public float regenTimer;
     public float shotSpeed;
     public float goldBoost;
@@ -70,6 +71,10 @@ public class PlayerStats : MonoBehaviour
             case PlayerStatType.CritChance:
                 critChance += upgrade.flatBonus;
                 critChance *= (1 + upgrade.percentBonus);
+                break;
+            case PlayerStatType.CritMult:
+                critMult += upgrade.flatBonus;
+                critMult *= (1 + upgrade.percentBonus);
                 break;
             case PlayerStatType.GoldBoost:
                 goldBoost += upgrade.flatBonus;

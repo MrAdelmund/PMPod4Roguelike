@@ -9,10 +9,27 @@ public class FlashingText : MonoBehaviour
     public float switchTime = 0.1f;
     public Color normal;
     public Color flash;
+    public bool critHit;
+    public Color crit;
+    public Color critFlash;
+    private Color color;
+    private Color flashingColor;
 
     // Start is called before the first frame update
     void Start()
     {
+        if (critHit) 
+        {
+            GetComponent<RectTransform>().localScale = new Vector3(0.2f, 0.2f, 1);
+            color = crit;
+            flashingColor = critFlash;
+        }
+        else
+        {
+            GetComponent<RectTransform>().localScale = new Vector3(0.1f, 0.1f, 1);
+            color = normal;
+            flashingColor = flash;
+        }
         timer = Time.deltaTime;
     }
 
@@ -20,17 +37,15 @@ public class FlashingText : MonoBehaviour
     void Update()
     {
         timer += Time.deltaTime;
-        if (timer > switchTime && GetComponent<TextMeshProUGUI>().color == normal)
-        {
-            GetComponent<TextMeshProUGUI>().color = flash;
-            timer = 0;
-        }
-        else if (timer > switchTime)
-        {
-            GetComponent<TextMeshProUGUI>().color = normal;
-            timer = 0;
-        }
-
-
+            if (timer > switchTime && GetComponent<TextMeshProUGUI>().color == color)
+            {
+                GetComponent<TextMeshProUGUI>().color = flashingColor;
+                timer = 0;
+            }
+            else if (timer > switchTime)
+            {
+                GetComponent<TextMeshProUGUI>().color = color;
+                timer = 0;
+            }
     }
 }

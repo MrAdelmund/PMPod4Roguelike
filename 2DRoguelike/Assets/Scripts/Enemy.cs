@@ -77,10 +77,14 @@ public class Enemy : MonoBehaviour
         rb.MovePosition(rb.position + direction * data.moveSpeed * Time.fixedDeltaTime);
     }
     int death = 0;
-    public void TakeDamage(float damage)
+    public void TakeDamage(float damage, bool critHit)
     {
         Canvas damageTaken = Instantiate(damageNumberPrefab, transform.position, Quaternion.identity);
         damageTaken.GetComponentInChildren<TextMeshProUGUI>().text = $"{Mathf.Round(damage*10)/10}";
+        if (critHit)
+        {
+            damageTaken.GetComponentInChildren<FlashingText>().critHit = true;
+        }
             currentHealth -= damage;
             if (currentHealth <= 0f)
         {
