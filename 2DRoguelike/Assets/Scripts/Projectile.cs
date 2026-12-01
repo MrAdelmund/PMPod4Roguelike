@@ -14,7 +14,7 @@ public class Projectile : MonoBehaviour
         this.range = range;
         startPosition = transform.position;
 
-        GetComponent<Rigidbody2D>().velocity = direction.normalized * speed;
+        GetComponent<Rigidbody2D>().linearVelocity = direction.normalized * speed;
     }
 
     void Update()
@@ -29,7 +29,7 @@ public class Projectile : MonoBehaviour
         Enemy enemy = other.GetComponent<Enemy>();
         if (enemy != null)
         {
-            enemy.TakeDamage(damage);
+            enemy.TakeDamage(damage / 2);
             Destroy(gameObject);
         }
     }

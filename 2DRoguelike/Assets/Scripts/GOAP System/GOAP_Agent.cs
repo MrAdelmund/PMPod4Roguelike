@@ -280,7 +280,7 @@ public class GoapAgent : EnemyBehavior
             // Pop next action from existing plan OR freshly calculated plan
             if (actionPlan != null && actionPlan.Actions.Count > 0)
             {
-                rb.velocity = Vector2.zero;
+                rb.linearVelocity = Vector2.zero;
                 currentGoal = actionPlan.AgentGoal;
                 currentAction = actionPlan.Actions.Pop();
                 currentAction.Start();

@@ -1,12 +1,14 @@
-using UnityEngine;
+using Pathfinding;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class Enemy : MonoBehaviour
 {
     public static List<Enemy> ActiveEnemies = new List<Enemy>();
-
+    IAstarAI ai;
     private EnemySO data;
     private EnemyBehavior behavior;
     public float currentHealth;
@@ -43,6 +45,7 @@ public class Enemy : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         ActiveEnemies.Add(this);
+        if (player != null && ai != null) ai.destination = player.transform.position;
     }
 
     void OnDestroy()
@@ -63,15 +66,13 @@ public class Enemy : MonoBehaviour
         }
 
         DefaultMovement();
-    }
+        if (player != null && ai != null) ai.destination = player.transform.position;
 
+    }
     void DefaultMovement()
-    {
-        if (player == null) return;
-
-        Vector2 direction = (player.transform.position - transform.position).normalized;
-        rb.MovePosition(rb.position + direction * data.moveSpeed * Time.fixedDeltaTime);
-    }
+        {
+            ai = GetComponent<IAstarAI>();
+        }
 
     public void TakeDamage(float damage)
     {
@@ -111,11 +112,13 @@ public class Enemy : MonoBehaviour
     }
 
     void OnTriggerEnter2D(Collider2D other)
-    {
+    { 
         PlayerStats player = other.GetComponent<PlayerStats>();
+        Debug.Log("foo");
 
         if (player != null && behavior == null)
         {
+            Debug.Log("bar");
             player.TakeDamage(data.damage);
         }
     }

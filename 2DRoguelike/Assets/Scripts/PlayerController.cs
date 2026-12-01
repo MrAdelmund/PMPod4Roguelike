@@ -1,37 +1,72 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody2D))]
-public class PlayerController : MonoBehaviour
+public class TopDownIceMovement : MonoBehaviour
 {
+    [Header("Movement Settings")]
+    public float moveSpeed = 6f;
+
+    [Header("Ground vs. Ice Grip")]
+    public float groundAcceleration = 50f; // High = snappy stops and turns 
+    public float iceAcceleration = 6f;     // Low = long slides and wide turns 
+
+    [Header("Lava Burn Settings")]
+    public int burnDamage = 10;
+    public float burnInterval = 0.5f;      // Time in seconds between damage ticks
+
+
+    private bool isOnLava = false;
+    private float burnTimer = 0f;
+
     private Rigidbody2D rb;
-    private PlayerStats stats;
+    private Vector2 moveInput;
+    private bool isOnIce = false;
 
-    [Header("Movement Bounds")]
-    public Vector2 minBounds;
-    public Vector2 maxBounds;
-
-    private Vector2 movementInput;
-
-    void Awake()
+    void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        stats = GetComponent<PlayerStats>();
+        rb.gravityScale = 0f; // Ensure no gravity for top-down 
+
     }
 
     void Update()
     {
-        movementInput.x = Input.GetAxisRaw("Horizontal");
-        movementInput.y = Input.GetAxisRaw("Vertical");
-        movementInput = movementInput.normalized;
+        // Get normalized 8-directional input 
+        float moveX = Input.GetAxisRaw("Horizontal");
+        float moveY = Input.GetAxisRaw("Vertical");
+        moveInput = new Vector2(moveX, moveY).normalized;
+
+
     }
 
     void FixedUpdate()
     {
-        Vector2 targetPosition = rb.position + movementInput * stats.moveSpeed * Time.fixedDeltaTime;
+        Vector2 targetVelocity = moveInput * moveSpeed;
+        float currentAccel = isOnIce ? iceAcceleration : groundAcceleration;
 
-        targetPosition.x = Mathf.Clamp(targetPosition.x, minBounds.x, maxBounds.x);
-        targetPosition.y = Mathf.Clamp(targetPosition.y, minBounds.y, maxBounds.y);
+        // Smoothly transition velocity
+        rb.linearVelocity = Vector2.MoveTowards(rb.linearVelocity, targetVelocity, currentAccel * Time.fixedDeltaTime);
+    }
 
-        rb.MovePosition(targetPosition);
+
+
+
+    // Trigger detection for Ice and Lava Tilemaps
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Ice"))
+        {
+            isOnIce = true;
+
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Ice"))
+        {
+            isOnIce = false;
+        }
     }
 }
+
+

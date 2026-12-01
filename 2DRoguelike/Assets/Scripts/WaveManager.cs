@@ -3,7 +3,7 @@ using UnityEngine;
 public class WaveManager : MonoBehaviour
 {
     [Header("Wave Settings")]
-    public float roundDuration = 30f;
+    public float roundDuration = 60f;
     public int currentWave = 1;
 
     [Header("References")]
@@ -22,12 +22,14 @@ public class WaveManager : MonoBehaviour
     void Update()
     {
         if (!roundActive) return;
-
         roundTimer += Time.deltaTime;
-
         if (roundTimer >= roundDuration && !spawner.boss)
         {
             EndRound();
+        }
+        if (currentWave >= 5)
+        {
+            roundDuration = float.PositiveInfinity;
         }
     }
 
@@ -56,5 +58,7 @@ public class WaveManager : MonoBehaviour
         roundTimer = 0f;
         roundActive = true;
         currentWave++;
+
     }
+    
 }
