@@ -68,13 +68,6 @@ public class TopDownIceMovement : MonoBehaviour
             isOnIce = false;
         }
     }
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if(collision.tag == "portal")
-        {
-            SceneManager.LoadScene("HeberTestScene2");
-        }
-    }
 }
 
 
