@@ -14,8 +14,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponName: Pistol
   sprite: {fileID: 21300000, guid: cafa751f74b8a0141a8fda3a45e462eb, type: 3}
-  damage: 5
-  fireRate: 15
-  projectileSpeed: 15
-  range: 5
+  minDamage: 45
+  maxDamage: 55
+  pierce: 1
+  critChance: 10
+  critMult: 2
+  projectileLifetime: 3
+  projectileAmount: 1
+  inaccuracy: 0.05
+  fireRate: 1
+  minSpeed: 10
+  maxSpeed: 10
+  range: 15
+  minSize: 0.1
+  maxSize: 0.1
+  explosive: 0
+  homing: 0
+  explosionSize: 1
+  explosionDamage: 1
+  explosionDuration: 0.1
   projectilePrefab: {fileID: 4493983500933458435, guid: 72657a49539485043bc7fe7af565a4a5, type: 3}
+  projectileSprite: {fileID: -2413806693520163455, guid: ebe73ca9363db456bacf42c025bb4847, type: 3}
+  explosionPrefab: {fileID: 0}

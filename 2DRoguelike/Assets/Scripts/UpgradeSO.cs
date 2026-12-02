@@ -6,7 +6,10 @@ public enum PlayerStatType
     MoveSpeed,
     DamageMultiplier,
     HealthRegen,
-    ShotSpeed
+    ShotSpeed,
+    CritChance,
+    CritMult,
+    GoldBoost
 }
 
 [CreateAssetMenu(menuName = "Roguelite/Upgrade")]

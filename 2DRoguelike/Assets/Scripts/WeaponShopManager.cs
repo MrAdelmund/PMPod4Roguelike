@@ -36,7 +36,6 @@ public class WeaponShopManager : MonoBehaviour
             results.Add(pool[index]);
             pool.RemoveAt(index);
         }
-
         return results;
     }
 }

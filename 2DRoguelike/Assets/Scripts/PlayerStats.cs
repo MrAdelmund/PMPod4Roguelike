@@ -1,8 +1,10 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerStats : MonoBehaviour
 {
-    public PlayerClassSO playerClass;
+    public PlayerClassSO 
+        playerClass;
 
     [Header("Runtime Stats (Read Only)")]
     public float currentHealth;
@@ -11,9 +13,11 @@ public class PlayerStats : MonoBehaviour
     public float damageMultiplier;
     public float regenInterval;
     public float regenAmount;
-
+    public float critChance;
+    public float critMult;
     public float regenTimer;
     public float shotSpeed;
+    public float goldBoost;
     private bool dead = false;
     public void Initialize(PlayerClassSO newClass)
     {
@@ -66,6 +70,19 @@ public class PlayerStats : MonoBehaviour
                 shotSpeed *= (1 - 1 / upgrade.percentBonus);
                 Debug.Log("Ending shot speed " + shotSpeed);
                 break;
+            case PlayerStatType.CritChance:
+                critChance += upgrade.flatBonus;
+                critChance *= (1 + upgrade.percentBonus);
+                break;
+            case PlayerStatType.CritMult:
+                critMult += upgrade.flatBonus;
+                critMult *= (1 + upgrade.percentBonus);
+                break;
+            case PlayerStatType.GoldBoost:
+                goldBoost += upgrade.flatBonus;
+                goldBoost *= (1 + upgrade.percentBonus);
+                break;
+
         }
     }
 
@@ -74,7 +91,7 @@ public class PlayerStats : MonoBehaviour
         if (!dead) RegenHealth();
     }
 
-   private void RegenHealth()
+    private void RegenHealth()
     {
         regenTimer += Time.deltaTime;
 
@@ -90,12 +107,11 @@ public class PlayerStats : MonoBehaviour
     }
 
     public void TakeDamage(float damage)
-    {
+    {;
         currentHealth -= damage;
         if (currentHealth <= 0f)
         {
-            moveSpeed = 0f;
-            dead = true;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
     }
 }

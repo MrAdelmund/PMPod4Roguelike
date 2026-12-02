@@ -50,7 +50,7 @@ public class WeaponManager : MonoBehaviour
             bullet.transform.up = direction;
 
             Rigidbody2D rb = bullet.GetComponent<Rigidbody2D>();
-            rb.velocity = direction * weapon.projectileSpeed;
+            rb.linearVelocity = direction * weapon.projectileSpeed;
         }
     }
 
