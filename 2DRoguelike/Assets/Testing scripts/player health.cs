@@ -54,7 +54,7 @@ public class Playerhealth : MonoBehaviour
             // Unity 2022 Physics Check: Only count it as a stomp if the enemy is actively falling down
             if (enemyRb != null && enemyRb.velocity.y < -0.1f)
             {
-                Debug.Log($"Player was stomped on by {enemyCollider.gameObject.name}!");
+                Debug.Log($"Player was damaged by {enemyCollider.gameObject.name}!");
 
                 // Damage the player
                 TakeDamage(stompDamage);
