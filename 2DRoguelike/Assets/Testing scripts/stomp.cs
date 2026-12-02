@@ -47,7 +47,7 @@ public class EnemyStompAttack : MonoBehaviour
     private IEnumerator PerformStomp()
     {
         isAttacking = true;
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
 
         // --- PHASE 1: WIND UP (Rise and Hover) ---
         currentState = StompState.WindUp;
@@ -72,17 +72,17 @@ public class EnemyStompAttack : MonoBehaviour
         rb.isKinematic = false;
 
         // Apply a massive downward force for the smash
-        rb.velocity = Vector2.down * slamSpeed;
+        rb.linearVelocity = Vector2.down * slamSpeed;
 
         // Wait until the enemy hits something or stops moving downward
-        while (rb.velocity.y < -0.1f)
+        while (rb.linearVelocity.y < -0.1f)
         {
             yield return null;
         }
 
         // --- PHASE 3: RECOVERY ---
         currentState = StompState.Recovering;
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
         yield return new WaitForSeconds(0.5f); // Stunned briefly on the ground
 
         // Reset

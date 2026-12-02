@@ -52,7 +52,7 @@ public class EnemyShooter2D : MonoBehaviour
 
                 shootDir.Normalize();
 
-                shot.GetComponent<Rigidbody2D>().velocity = shootDir * bulletSpeed;
+                shot.GetComponent<Rigidbody2D>().linearVelocity = shootDir * bulletSpeed;
 
                 Destroy(shot, 10);
 

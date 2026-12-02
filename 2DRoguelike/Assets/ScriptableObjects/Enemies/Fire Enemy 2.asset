@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c992c7975b4e4f541b2a636f6efb8b76, type: 3}
+  m_Name: Fire Enemy 2
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySO
+  enemyName: 
+  sprite: {fileID: 3625043607559282579, guid: 01e96f58a05e53447a06dc663e4d1bfd, type: 3}
+  maxHealth: 1000
+  moveSpeed: 10
+  damage: 15
+  spawnWeight: 3
+  enemyPrefab: {fileID: 3247496458708773862, guid: 244357b2bc1c945429eb20fb7e6e375b, type: 3}
+  behaviorPrefab: {fileID: 0}

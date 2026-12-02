@@ -206,8 +206,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16f9c49b24add614fa937dcf61044346, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  data: {fileID: 0}
   currentHealth: 0
+  iTime: 0
+  iTimeDuration: 1
   xpOrbPrefab: {fileID: 2253733841778717449, guid: ea292df7d5072b640a056592ee338464, type: 3}
+  damageNumberPrefab: {fileID: 7900857873511993130, guid: d5987beb61f99884880fbc2978bdcbc6, type: 3}
   xpValue: 2
   goldValue: 2
   goldOrbPrefab: {fileID: 1086962609720489199, guid: 6993e470e854373428da93b70e2344ea, type: 3}

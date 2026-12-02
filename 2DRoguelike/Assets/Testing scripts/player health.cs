@@ -52,7 +52,7 @@ public class Playerhealth : MonoBehaviour
             Rigidbody2D enemyRb = enemyCollider.GetComponent<Rigidbody2D>();
 
             // Unity 2022 Physics Check: Only count it as a stomp if the enemy is actively falling down
-            if (enemyRb != null && enemyRb.velocity.y < -0.1f)
+            if (enemyRb != null && enemyRb.linearVelocity.y < -0.1f)
             {
                 Debug.Log($"Player was stomped on by {enemyCollider.gameObject.name}!");
 
@@ -60,7 +60,7 @@ public class Playerhealth : MonoBehaviour
                 TakeDamage(stompDamage);
 
                 // Make the enemy bounce cleanly off the player's head using Unity 2022 physics standard
-                enemyRb.velocity = new Vector2(enemyRb.velocity.x, 8f);
+                enemyRb.linearVelocity = new Vector2(enemyRb.linearVelocity.x, 8f);
 
                 break; // Exit loop so we don't take multiple hits frame-by-frame from the same enemy
             }

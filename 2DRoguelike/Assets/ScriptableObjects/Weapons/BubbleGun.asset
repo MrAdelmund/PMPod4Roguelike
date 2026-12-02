@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponName: BubbleGun
   sprite: {fileID: -9095717837082945937, guid: bd3cb4af8406d4436a2ae8c2aafe1f8d, type: 3}
-  minDamage: 5
-  maxDamage: 50
+  minDamage: 1
+  maxDamage: 20
   pierce: 0
-  critChance: 1
-  critMult: 3
+  critChance: 20
+  critMult: 5
   projectileLifetime: 5
   projectileAmount: 1
   inaccuracy: 0.33

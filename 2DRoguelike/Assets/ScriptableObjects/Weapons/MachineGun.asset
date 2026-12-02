@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponName: MachineGun
   sprite: {fileID: 21300000, guid: 413b40b6c6e8b3446b054098bb0ba6b4, type: 3}
-  minDamage: 10
-  maxDamage: 15
+  minDamage: 3
+  maxDamage: 20
   pierce: 0
-  critChance: 5
-  critMult: 1.5
+  critChance: 20
+  critMult: 3
   projectileLifetime: 3
   projectileAmount: 1
   inaccuracy: 0.1

@@ -11,7 +11,7 @@ public class PlayerCurrency : MonoBehaviour
 
     public void AddGold(int amount)
     {
-        gold += amount * stats.goldBoost;
+        gold += amount;
         // Optionally trigger UI update
     }
 

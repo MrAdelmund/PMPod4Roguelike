@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponName: Cannon
   sprite: {fileID: 3625043607559282579, guid: 19fb86013d8c24d6cb8410c0aadf30fa, type: 3}
-  minDamage: 100
-  maxDamage: 150
+  minDamage: 10
+  maxDamage: 20
   pierce: 0
-  critChance: 10
-  critMult: 2
+  critChance: 50
+  critMult: 10
   projectileLifetime: 5
   projectileAmount: 1
   inaccuracy: 0
