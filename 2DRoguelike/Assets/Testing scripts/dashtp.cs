@@ -57,7 +57,7 @@ public class EnemyTeleportDash : MonoBehaviour
     private IEnumerator TeleportAndDashRoutine()
     {
         isAttacking = true;
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
 
         // 1. Pick a random direction around the player to teleport to
         Vector2 randomDirection = Random.insideUnitCircle.normalized;
@@ -74,12 +74,12 @@ public class EnemyTeleportDash : MonoBehaviour
 
         // 3. Lock onto the player's current position and dash
         Vector2 dashDirection = ((Vector2)player.position - (Vector2)transform.position).normalized;
-        rb.velocity = dashDirection * dashSpeed;
+        rb.linearVelocity = dashDirection * dashSpeed;
 
         yield return new WaitForSeconds(dashDuration);
 
         // 4. Stop dashing and start cooldown
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
         cooldownTimer = attackCooldown;
         isAttacking = false;
     }

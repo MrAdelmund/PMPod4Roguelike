@@ -28,7 +28,7 @@ public class InvisibleBullet : MonoBehaviour
         _startPosition = transform.position;
 
         // Move the bullet along its local right (red) axis
-        _rb.velocity = transform.right * speed;
+        _rb.linearVelocity = transform.right * speed;
     }
 
     void Update()
