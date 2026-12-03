@@ -1,4 +1,6 @@
+using System.Xml.Linq;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -8,7 +10,6 @@ public class GameManager : MonoBehaviour
     public WeaponInventory playerInventory;
     public Canvas playerCanvas;
     public Canvas upgradeCanvas;
-
     public static GameManager Instance;
     private void Awake()
     {
@@ -35,6 +36,5 @@ public class GameManager : MonoBehaviour
         playerStats.Initialize(startingClass);
         // Add the starting weapon to the player's inventory
         playerInventory.AddWeapon(startingClass.startingWeapon);
-
     }
 }

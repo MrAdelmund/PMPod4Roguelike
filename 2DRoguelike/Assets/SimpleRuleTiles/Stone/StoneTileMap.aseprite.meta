@@ -139,7 +139,7 @@ ScriptedImporter:
       y: 4
       width: 224
       height: 192
-    spriteID: 5bcebbd802468f2488d61b4a842fa52a
+    spriteID: 29cfb0672b9449e4693b433a463db515
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -157,7 +157,7 @@ ScriptedImporter:
       value1: 0
       value2: 0
       value3: 0
-    guid: 472397171
+    guid: 0
     name: StoneTileMap
     layerFlags: 0
     layerType: 0
@@ -171,7 +171,7 @@ ScriptedImporter:
         y: 0
         width: 224
         height: 192
-      spriteId: 5bcebbd802468f2488d61b4a842fa52a
+      spriteId: 29cfb0672b9449e4693b433a463db515
     linkedCells: []
     tileCells: []
     tileSetIndex: 0

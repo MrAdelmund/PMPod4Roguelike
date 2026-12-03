@@ -139,7 +139,7 @@ ScriptedImporter:
       y: 4
       width: 224
       height: 192
-    spriteID: 2a30cacf6d2ed59429ef9b1aca27100d
+    spriteID: 54f1bc3bd2718444d9a6938a1aa064bf
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -157,7 +157,7 @@ ScriptedImporter:
       value1: 0
       value2: 0
       value3: 0
-    guid: 1983380962
+    guid: 0
     name: GrassTileMap
     layerFlags: 0
     layerType: 0
@@ -171,7 +171,7 @@ ScriptedImporter:
         y: 0
         width: 224
         height: 192
-      spriteId: 2a30cacf6d2ed59429ef9b1aca27100d
+      spriteId: 54f1bc3bd2718444d9a6938a1aa064bf
     linkedCells: []
     tileCells: []
     tileSetIndex: 0

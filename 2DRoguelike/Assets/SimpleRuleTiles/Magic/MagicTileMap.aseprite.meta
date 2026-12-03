@@ -139,7 +139,7 @@ ScriptedImporter:
       y: 4
       width: 224
       height: 192
-    spriteID: 168293d277a9757428ef1ce4bd649267
+    spriteID: b33229c48b45b7446a984e1ed6b41829
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -157,7 +157,7 @@ ScriptedImporter:
       value1: 0
       value2: 0
       value3: 0
-    guid: -754656535
+    guid: 0
     name: MagicTileMap
     layerFlags: 0
     layerType: 0
@@ -171,7 +171,7 @@ ScriptedImporter:
         y: 0
         width: 224
         height: 192
-      spriteId: 168293d277a9757428ef1ce4bd649267
+      spriteId: b33229c48b45b7446a984e1ed6b41829
     linkedCells: []
     tileCells: []
     tileSetIndex: 0

@@ -139,7 +139,7 @@ ScriptedImporter:
       y: 4
       width: 224
       height: 192
-    spriteID: b693682cd7f9231408c8ae0077920c4c
+    spriteID: 1b17fd25cfa3e6f439db4f03af699f67
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -157,7 +157,7 @@ ScriptedImporter:
       value1: 0
       value2: 0
       value3: 0
-    guid: 1663811690
+    guid: 0
     name: MudTileMap
     layerFlags: 0
     layerType: 0
@@ -171,7 +171,7 @@ ScriptedImporter:
         y: 0
         width: 224
         height: 192
-      spriteId: b693682cd7f9231408c8ae0077920c4c
+      spriteId: 1b17fd25cfa3e6f439db4f03af699f67
     linkedCells: []
     tileCells: []
     tileSetIndex: 0

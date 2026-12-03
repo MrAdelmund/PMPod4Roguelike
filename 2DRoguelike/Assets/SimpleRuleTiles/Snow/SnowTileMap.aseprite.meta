@@ -139,7 +139,7 @@ ScriptedImporter:
       y: 4
       width: 224
       height: 192
-    spriteID: b950edcadd2dffd4499e8bc3339e06ad
+    spriteID: b6072f8a905223945af8f2c216535069
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -157,7 +157,7 @@ ScriptedImporter:
       value1: 0
       value2: 0
       value3: 0
-    guid: -2044872463
+    guid: 0
     name: SnowTileMap
     layerFlags: 0
     layerType: 0
@@ -171,7 +171,7 @@ ScriptedImporter:
         y: 0
         width: 224
         height: 192
-      spriteId: b950edcadd2dffd4499e8bc3339e06ad
+      spriteId: b6072f8a905223945af8f2c216535069
     linkedCells: []
     tileCells: []
     tileSetIndex: 0

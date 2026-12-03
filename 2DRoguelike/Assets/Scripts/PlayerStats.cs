@@ -19,6 +19,18 @@ public class PlayerStats : MonoBehaviour
     public float shotSpeed;
     public float goldBoost;
     private bool dead = false;
+    public static PlayerStats Instance;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+    }
     public void Initialize(PlayerClassSO newClass)
     {
         //playerClass = newClass;
@@ -107,11 +119,20 @@ public class PlayerStats : MonoBehaviour
     }
 
     public void TakeDamage(float damage)
-    {;
-        currentHealth -= damage;
-        if (currentHealth <= 0f)
+    {
+        if (currentHealth > 0)
+        {
+            currentHealth -= damage;
+        }
+        else
         {
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
     }
+    private void OnLevelWasLoaded(int level)
+    {
+        transform.position = new Vector3(0, 0, 0);
+        currentHealth = maxHealth;
+    }
+
 }

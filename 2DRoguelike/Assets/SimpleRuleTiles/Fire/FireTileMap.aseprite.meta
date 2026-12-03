@@ -139,7 +139,7 @@ ScriptedImporter:
       y: 4
       width: 224
       height: 192
-    spriteID: 2043db05cc04826418e6e13ca6fdfb88
+    spriteID: 95f32ba4ab5ac8d45907e53e602226ae
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -157,7 +157,7 @@ ScriptedImporter:
       value1: 0
       value2: 0
       value3: 0
-    guid: -863222168
+    guid: 0
     name: FireTileMap
     layerFlags: 0
     layerType: 0
@@ -171,7 +171,7 @@ ScriptedImporter:
         y: 0
         width: 224
         height: 192
-      spriteId: 2043db05cc04826418e6e13ca6fdfb88
+      spriteId: 95f32ba4ab5ac8d45907e53e602226ae
     linkedCells: []
     tileCells: []
     tileSetIndex: 0

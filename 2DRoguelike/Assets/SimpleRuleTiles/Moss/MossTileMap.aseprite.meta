@@ -139,7 +139,7 @@ ScriptedImporter:
       y: 4
       width: 224
       height: 192
-    spriteID: bde393b6638ff4e45a98f7810a6681ad
+    spriteID: f7d013c75ec52d54caa04d2c22808a94
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -157,7 +157,7 @@ ScriptedImporter:
       value1: 0
       value2: 0
       value3: 0
-    guid: 2119524834
+    guid: 0
     name: MossTileMap
     layerFlags: 0
     layerType: 0
@@ -171,7 +171,7 @@ ScriptedImporter:
         y: 0
         width: 224
         height: 192
-      spriteId: bde393b6638ff4e45a98f7810a6681ad
+      spriteId: f7d013c75ec52d54caa04d2c22808a94
     linkedCells: []
     tileCells: []
     tileSetIndex: 0

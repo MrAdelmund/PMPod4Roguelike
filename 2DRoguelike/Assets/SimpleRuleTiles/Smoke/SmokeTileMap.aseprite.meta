@@ -139,7 +139,7 @@ ScriptedImporter:
       y: 4
       width: 224
       height: 192
-    spriteID: 5bbeae6000d3ae14da7be5ba2b1a668f
+    spriteID: 468f546ec3f1ed14ab7eea6b9ec95f6b
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -157,7 +157,7 @@ ScriptedImporter:
       value1: 0
       value2: 0
       value3: 0
-    guid: -727111633
+    guid: 0
     name: SmokeTileMap
     layerFlags: 0
     layerType: 0
@@ -171,7 +171,7 @@ ScriptedImporter:
         y: 0
         width: 224
         height: 192
-      spriteId: 5bbeae6000d3ae14da7be5ba2b1a668f
+      spriteId: 468f546ec3f1ed14ab7eea6b9ec95f6b
     linkedCells: []
     tileCells: []
     tileSetIndex: 0

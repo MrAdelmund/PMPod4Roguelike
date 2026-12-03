@@ -68,7 +68,6 @@ public class TopDownIceMovement : MonoBehaviour
             isOnIce = false;
         }
     }
-
 }
 
 

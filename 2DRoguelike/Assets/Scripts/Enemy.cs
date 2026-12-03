@@ -75,9 +75,9 @@ public class Enemy : MonoBehaviour
 
     }
     void DefaultMovement()
-    {
-        ai = GetComponent<IAstarAI>();
-    }
+        {
+            ai = GetComponent<IAstarAI>();
+        }
 
     public void TakeDamage(float damage)
     {
@@ -90,13 +90,13 @@ public class Enemy : MonoBehaviour
     public void TakeDamage(float damage, bool critHit)
     {
         Canvas damageTaken = Instantiate(damageNumberPrefab, transform.position, Quaternion.identity);
-        damageTaken.GetComponentInChildren<TextMeshProUGUI>().text = $"{Mathf.Round(damage * 10) / 10}";
+        damageTaken.GetComponentInChildren<TextMeshProUGUI>().text = $"{Mathf.Round(damage*10)/10}";
         if (critHit)
         {
             damageTaken.GetComponentInChildren<FlashingText>().critHit = true;
         }
-        currentHealth -= damage;
-        if (currentHealth <= 0f)
+            currentHealth -= damage;
+            if (currentHealth <= 0f)
         {
             death += 1;
             if (death == 1)
@@ -119,8 +119,8 @@ public class Enemy : MonoBehaviour
         // Drop Gold
         if (goldOrbPrefab != null)
             Instantiate(
-                goldOrbPrefab,
-                (transform.position + new Vector3(Random.Range(-0.5f, 0.5f), Random.Range(-0.5f, 0.5f), 0)),
+                goldOrbPrefab, 
+                (transform.position + new Vector3(Random.Range(-0.5f, 0.5f), Random.Range(-0.5f, 0.5f), 0)), 
                 Quaternion.identity);
 
         if (behavior != null)
@@ -136,13 +136,14 @@ public class Enemy : MonoBehaviour
     }
 
     void OnTriggerEnter2D(Collider2D other)
-    {
+    { 
         PlayerStats player = other.GetComponent<PlayerStats>();
-        Debug.Log("foo");
+        //Debug.Log("foo");
 
         if (player != null && behavior == null)
         {
-            Debug.Log("bar");
+            //Debug.Log("bar");
+
             player.TakeDamage(data.damage);
         }
     }
