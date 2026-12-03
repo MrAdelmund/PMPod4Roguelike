@@ -753,11 +753,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   startingClass: {fileID: 11400000, guid: 2bcbeb8194846ad44ad4be7b36970614, type: 2}
-  playerStats: {fileID: 0}
-  weaponController: {fileID: 0}
-  playerInventory: {fileID: 0}
-  playerCanvas: {fileID: 0}
-  upgradeCanvas: {fileID: 0}
+  playerStats: {fileID: 364409312}
+  weaponController: {fileID: 364409309}
+  playerInventory: {fileID: 364409306}
+  playerCanvas: {fileID: 1219181526}
+  upgradeCanvas: {fileID: 1280850426}
 --- !u!4 &249567936
 Transform:
   m_ObjectHideFlags: 0
@@ -795,7 +795,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 670c16515cefdcd46bcc817c0531b0db, type: 2}
   - {fileID: 11400000, guid: 670c16515cefdcd46bcc817c0531b0db, type: 2}
   - {fileID: 11400000, guid: 670c16515cefdcd46bcc817c0531b0db, type: 2}
-  playerStats: {fileID: 0}
+  playerStats: {fileID: 364409312}
   upgradeUI: {fileID: 1280850423}
 --- !u!114 &249567939
 MonoBehaviour:
@@ -809,7 +809,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe16f5c9ce5802740a5f3c9a1fbf15ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerXP: {fileID: 0}
+  playerXP: {fileID: 364409308}
   upgradeManager: {fileID: 249567938}
 --- !u!114 &249567941
 MonoBehaviour:
@@ -823,7 +823,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89b1aec5596e2b94eaffc0715b466334, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  roundDuration: Infinity
+  roundDuration: 15
   currentWave: 1
   shopManager: {fileID: 249567942}
 --- !u!114 &249567942
@@ -898,7 +898,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00eb00d266b16ee408be7b154e039232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  spawnRate: 0
+  spawnRate: 3
   spawnRadius: 70
   tier1Enemies:
   - {fileID: 11400000, guid: f9ccb9a95844ef74faa19bcb70c072b1, type: 2}

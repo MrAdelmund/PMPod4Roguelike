@@ -618,6 +618,8 @@ MonoBehaviour:
   playerStats: {fileID: 1183110448}
   weaponController: {fileID: 1183110445}
   playerInventory: {fileID: 1183110453}
+  playerCanvas: {fileID: 1219181526}
+  upgradeCanvas: {fileID: 1280850426}
 --- !u!4 &249567936
 Transform:
   m_ObjectHideFlags: 0
@@ -645,7 +647,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00eb00d266b16ee408be7b154e039232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spawnRate: 0
+  spawnRate: 1
   spawnRadius: 10
   tier1Enemies:
   - {fileID: 11400000, guid: 5431cb2c6c3ec5e4998ebf189c34e76f, type: 2}
@@ -659,7 +661,7 @@ MonoBehaviour:
   tier3StartWave: 7
   bossWaves: 0a00000014000000i
   player: {fileID: 1183110444}
-  spawnPos: {fileID: 1550878520}
+  spawnPos: {fileID: 1550878519}
   boss: 0
 --- !u!114 &249567938
 MonoBehaviour:
@@ -729,6 +731,7 @@ MonoBehaviour:
   playerCurrency: {fileID: 1183110454}
   weaponInventory: {fileID: 1183110453}
   playerStats: {fileID: 1183110448}
+  projectile: {fileID: 0}
   shopPanel: {fileID: 690663431}
   statContainer: {fileID: 1214575526}
   weaponContainer: {fileID: 1725838751}
@@ -13160,7 +13163,11 @@ MonoBehaviour:
   damageMultiplier: 9.87988e+22
   regenInterval: 9.87979e+16
   regenAmount: 9.879788e+17
+  critChance: 0
+  critMult: 0
   regenTimer: 9.879898e+15
+  shotSpeed: 0
+  goldBoost: 0
 --- !u!212 &1183110449
 SpriteRenderer:
   serializedVersion: 3
