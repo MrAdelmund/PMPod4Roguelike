@@ -3,13 +3,16 @@ using UnityEngine.SceneManagement;
 
 public class SpawnNextLevel : MonoBehaviour
 {
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Player"))
         {
-            LoadNextScene();
+            if (collision.gameObject.CompareTag("Player"))
+            {
+                LoadNextScene();
+            }
         }
     }
+    
     private void LoadNextScene()
     {
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;

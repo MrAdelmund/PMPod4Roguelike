@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySO
   enemyName: Stone Boss
   sprite: {fileID: -712631045867808456, guid: e9f88c469ecc60d4696674d6f92b3e19, type: 3}
-  maxHealth: 5000
+  maxHealth: 20000
   moveSpeed: 5
   damage: 10
   spawnWeight: 5

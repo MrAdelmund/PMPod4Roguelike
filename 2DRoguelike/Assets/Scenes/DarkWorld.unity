@@ -185,7 +185,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 978.4, y: 203.5}
+  m_AnchoredPosition: {x: 219, y: -191}
   m_SizeDelta: {x: 600, y: 225}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &112858236
@@ -745,7 +745,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89b1aec5596e2b94eaffc0715b466334, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  roundDuration: 1
+  roundDuration: 20
   currentWave: 1
   shopManager: {fileID: 249567942}
 --- !u!114 &249567942
@@ -20658,7 +20658,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -415, y: -211}
+  m_AnchoredPosition: {x: 165, y: -261}
   m_SizeDelta: {x: 30, y: 10}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1415127453

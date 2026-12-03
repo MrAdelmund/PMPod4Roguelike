@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySO
   enemyName: BossSlime
   sprite: {fileID: -2413806693520163455, guid: 9a2ac3aac96d6b946a781288623edcca, type: 3}
-  maxHealth: 4000
+  maxHealth: 10000
   moveSpeed: 2
   damage: 10
   spawnWeight: 4

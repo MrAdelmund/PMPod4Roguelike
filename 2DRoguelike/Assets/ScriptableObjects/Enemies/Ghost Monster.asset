@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySO
   enemyName: 
   sprite: {fileID: 7482667652216324306, guid: 99f5d24a9711c9c469c801666f8d7b0a, type: 3}
-  maxHealth: 6000
+  maxHealth: 30000
   moveSpeed: 20
   damage: 20
   spawnWeight: 4
