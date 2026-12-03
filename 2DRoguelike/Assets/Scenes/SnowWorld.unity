@@ -655,7 +655,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2aaa94a1deaaf4f4da6bdddeb1f73eb9, type: 2}
   tier3Enemies:
   - {fileID: 11400000, guid: 2aaa94a1deaaf4f4da6bdddeb1f73eb9, type: 2}
-  BossSO: {fileID: 0}
+  BossSO: {fileID: 11400000, guid: 80095d3fbe63c8142b1f1606d27a60e0, type: 2}
   currentWave: 1
   tier2StartWave: 3
   tier3StartWave: 7
@@ -13157,15 +13157,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerClass: {fileID: 11400000, guid: 2bcbeb8194846ad44ad4be7b36970614, type: 2}
-  currentHealth: 9.897898e+13
-  maxHealth: 9.78988e+18
-  moveSpeed: 9.8798796e+17
-  damageMultiplier: 9.87988e+22
-  regenInterval: 9.87979e+16
-  regenAmount: 9.879788e+17
+  currentHealth: 1
+  maxHealth: 1
+  moveSpeed: 1
+  damageMultiplier: 1
+  regenInterval: 1
+  regenAmount: 1
   critChance: 0
   critMult: 0
-  regenTimer: 9.879898e+15
+  regenTimer: 1
   shotSpeed: 0
   goldBoost: 0
 --- !u!212 &1183110449

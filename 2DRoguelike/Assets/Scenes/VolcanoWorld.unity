@@ -35551,7 +35551,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 712d8b771187e714ca7294e06b83714b, type: 2}
   tier3Enemies:
   - {fileID: 11400000, guid: 46a032e0feeab7d48973769acd08fad4, type: 2}
-  BossSO: {fileID: 0}
+  BossSO: {fileID: 11400000, guid: 5a1ebdc584d309b4ea0f00e9a702964d, type: 2}
   currentWave: 1
   tier2StartWave: 3
   tier3StartWave: 4
