@@ -25,8 +25,8 @@ public class Projectile : MonoBehaviour
     {
         this.FinalDamage = FinalDamage;
         this.pierce = pierce;
-        this.FinalCritChance = FinalCritChance;
-        this.FinalCritMult = FinalCritMult;
+        this.FinalCritChance = FinalCritChance - 50;
+        this.FinalCritMult = FinalCritMult - 50;
         this.projectileLifetime = projectileLifetime;
         this.inaccuracy = inaccuracy;
         this.FinalSpeed = FinalSpeed;

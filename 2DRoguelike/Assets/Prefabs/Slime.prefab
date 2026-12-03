@@ -12,10 +12,10 @@ GameObject:
   - component: {fileID: 5897010354479263246}
   - component: {fileID: 4874868763912617426}
   - component: {fileID: 7314256500447546920}
-  - component: {fileID: 4378882452590374555}
   - component: {fileID: 3868476940154474625}
   - component: {fileID: 8376388434294448908}
   - component: {fileID: 8039784317928259286}
+  - component: {fileID: 1577523933706922041}
   m_Layer: 0
   m_Name: Slime
   m_TagString: Untagged
@@ -168,27 +168,6 @@ MonoBehaviour:
   slowWhenNotFacingTarget: 1
   whenCloseToDestination: 0
   constrainInsideGraph: 0
---- !u!114 &4378882452590374555
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6771910787105443558}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 16f9c49b24add614fa937dcf61044346, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  data: {fileID: 0}
-  currentHealth: 100
-  iTime: 0
-  iTimeDuration: 1
-  xpOrbPrefab: {fileID: 2253733841778717449, guid: ea292df7d5072b640a056592ee338464, type: 3}
-  damageNumberPrefab: {fileID: 7900857873511993130, guid: d5987beb61f99884880fbc2978bdcbc6, type: 3}
-  xpValue: 1
-  goldValue: 1
-  goldOrbPrefab: {fileID: 1086962609720489199, guid: 6993e470e854373428da93b70e2344ea, type: 3}
 --- !u!50 &3868476940154474625
 Rigidbody2D:
   serializedVersion: 5
@@ -280,3 +259,24 @@ PolygonCollider2D:
       - {x: -0.5, y: -0.28866667}
       - {x: 0.5, y: -0.28866667}
   m_UseDelaunayMesh: 1
+--- !u!114 &1577523933706922041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6771910787105443558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60f3e2b100642734ebeb50dcd7d0afd7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  data: {fileID: 0}
+  currentHealth: 0
+  iTime: 0
+  iTimeDuration: 1
+  xpOrbPrefab: {fileID: 2253733841778717449, guid: ea292df7d5072b640a056592ee338464, type: 3}
+  damageNumberPrefab: {fileID: 7900857873511993130, guid: d5987beb61f99884880fbc2978bdcbc6, type: 3}
+  xpValue: 1
+  goldValue: 1
+  goldOrbPrefab: {fileID: 1086962609720489199, guid: 6993e470e854373428da93b70e2344ea, type: 3}

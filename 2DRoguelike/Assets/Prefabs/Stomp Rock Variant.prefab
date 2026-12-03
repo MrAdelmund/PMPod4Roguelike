@@ -71,5 +71,31 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6740868818667188877, guid: e9b507e31a8af3a4f81a2b3907afb684, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -8830830837212689487}
   m_SourcePrefab: {fileID: 100100000, guid: e9b507e31a8af3a4f81a2b3907afb684, type: 3}
+--- !u!1 &2759938447260464036 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6740868818667188877, guid: e9b507e31a8af3a4f81a2b3907afb684, type: 3}
+  m_PrefabInstance: {fileID: 8917449542728483113}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &-8830830837212689487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2759938447260464036}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b54daab4259ce14bbb4b4c1ee3236d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyStompAttack
+  player: {fileID: 0}
+  attackRange: 5
+  attackCooldown: 3
+  windUpTime: 0.5
+  jumpHeight: 3
+  slamSpeed: 25

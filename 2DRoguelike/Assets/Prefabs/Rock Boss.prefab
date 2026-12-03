@@ -13,11 +13,12 @@ GameObject:
   - component: {fileID: 3470496819649711323}
   - component: {fileID: 2092807851370162254}
   - component: {fileID: 7617309743410440675}
-  - component: {fileID: 4358320445740929475}
   - component: {fileID: 8695408411615818726}
-  - component: {fileID: -5310008249863305171}
   - component: {fileID: -6749789937115989474}
-  - component: {fileID: -1870634216794396962}
+  - component: {fileID: 3991906971054716434}
+  - component: {fileID: 3867279626911781377}
+  - component: {fileID: 2966703002481780268}
+  - component: {fileID: 1282576537206863146}
   m_Layer: 0
   m_Name: Rock Boss
   m_TagString: Untagged
@@ -199,27 +200,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &4358320445740929475
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 440577954175103731}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 16f9c49b24add614fa937dcf61044346, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  data: {fileID: 0}
-  currentHealth: 0
-  iTime: 0
-  iTimeDuration: 1
-  xpOrbPrefab: {fileID: 2253733841778717449, guid: ea292df7d5072b640a056592ee338464, type: 3}
-  damageNumberPrefab: {fileID: 7900857873511993130, guid: d5987beb61f99884880fbc2978bdcbc6, type: 3}
-  xpValue: 2
-  goldValue: 2
-  goldOrbPrefab: {fileID: 1086962609720489199, guid: 6993e470e854373428da93b70e2344ea, type: 3}
 --- !u!60 &8695408411615818726
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -273,25 +253,6 @@ PolygonCollider2D:
       - {x: 0.5, y: 0}
       - {x: 0.25, y: 0.43359375}
   m_UseDelaunayMesh: 1
---- !u!114 &-5310008249863305171
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 440577954175103731}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 43f8127d0faca9f44af61ff6fb53409e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyDashAddon
-  attackRange: 50
-  telegraphTime: 1
-  dashSpeed: 40
-  dashDuration: 0.5
-  dashCooldown: 15
-  overrideBaseDamage: 0
-  customDashDamage: 15
 --- !u!60 &-6749789937115989474
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -345,7 +306,28 @@ PolygonCollider2D:
       - {x: 0.5, y: 0}
       - {x: 0.25, y: 0.43359375}
   m_UseDelaunayMesh: 1
---- !u!114 &-1870634216794396962
+--- !u!114 &3991906971054716434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 440577954175103731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60f3e2b100642734ebeb50dcd7d0afd7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  data: {fileID: 0}
+  currentHealth: 0
+  iTime: 0
+  iTimeDuration: 1
+  xpOrbPrefab: {fileID: 0}
+  damageNumberPrefab: {fileID: 7900857873511993130, guid: d5987beb61f99884880fbc2978bdcbc6, type: 3}
+  xpValue: 1
+  goldValue: 1
+  goldOrbPrefab: {fileID: 0}
+--- !u!114 &3867279626911781377
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -357,13 +339,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a180aa84b6471dc41ac12fc0cee1dd5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawnerAddon
-  enemyPrefab: {fileID: 7566578653809691892, guid: e9b507e31a8af3a4f81a2b3907afb684, type: 3}
-  minionData: {fileID: 11400000, guid: d15e32065f4932345ba8c2f099eee177, type: 2}
+  enemyPrefab: {fileID: 7566578653809691892, guid: 77f4caf725de8ae40ac423a216682c90, type: 3}
+  minionData: {fileID: 11400000, guid: 10e2f58fd349cc443acef53a08611c6f, type: 2}
   spawnInterval: 20
-  maxActiveMinions: 6
-  spawnRadius: 1.5
+  maxActiveMinions: 10
+  spawnRadius: 15
   spawnOnDeath: 0
   deathSpawnCount: 2
+--- !u!114 &2966703002481780268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 440577954175103731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43f8127d0faca9f44af61ff6fb53409e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDashAddon
+  attackRange: 100
+  telegraphTime: 0.5
+  dashSpeed: 40
+  dashDuration: 0.25
+  dashCooldown: 10
+  overrideBaseDamage: 1
+  customDashDamage: 50
+  dashWarningColor: {r: 1, g: 0, b: 0, a: 1}
+--- !u!114 &1282576537206863146
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 440577954175103731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e36fa560fb365334db0fbdc18a2f0193, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnOnDeathAddon
+  prefabToSpawn: {fileID: 3920073468901378301, guid: c3ed1aed5394ecf47a05c09f5e8eb3a9, type: 3}
+  customSpawnPoint: {fileID: 0}
+  onDefeated:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1250441941120952205
 GameObject:
   m_ObjectHideFlags: 0

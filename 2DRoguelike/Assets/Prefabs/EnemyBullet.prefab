@@ -172,3 +172,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBulletScript
   force: 10
   bulletLength: 10
+  damage: 20

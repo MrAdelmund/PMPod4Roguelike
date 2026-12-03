@@ -18,5 +18,5 @@ MonoBehaviour:
   moveSpeed: 2
   damage: 5
   spawnWeight: 1
-  enemyPrefab: {fileID: 4378882452590374555, guid: cf93efcb47a71a94683663d8653af211, type: 3}
+  enemyPrefab: {fileID: 1577523933706922041, guid: cf93efcb47a71a94683663d8653af211, type: 3}
   behaviorPrefab: {fileID: 0}

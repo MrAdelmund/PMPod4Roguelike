@@ -11,6 +11,7 @@ public class Enemy : MonoBehaviour
 {
     public static List<Enemy> ActiveEnemies = new List<Enemy>();
     IAstarAI ai;
+    public EnemySO data;
 
     private EnemyBehavior behavior;
     public float currentHealth;

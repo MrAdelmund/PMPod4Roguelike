@@ -185,7 +185,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 978.4, y: 203.5}
+  m_AnchoredPosition: {x: 219.5, y: -205}
   m_SizeDelta: {x: 600, y: 225}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &111816151
@@ -658,8 +658,8 @@ MonoBehaviour:
   playerStats: {fileID: 1183110448}
   weaponController: {fileID: 1183110445}
   playerInventory: {fileID: 1183110453}
-  playerCanvas: {fileID: 0}
-  upgradeCanvas: {fileID: 0}
+  playerCanvas: {fileID: 1219181526}
+  upgradeCanvas: {fileID: 1280850426}
 --- !u!4 &249567936
 Transform:
   m_ObjectHideFlags: 0
@@ -687,7 +687,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00eb00d266b16ee408be7b154e039232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spawnRate: 0.5
+  spawnRate: 1
   spawnRadius: 10
   tier1Enemies:
   - {fileID: 11400000, guid: d15e32065f4932345ba8c2f099eee177, type: 2}
@@ -753,7 +753,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89b1aec5596e2b94eaffc0715b466334, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  roundDuration: 30
+  roundDuration: 2
   currentWave: 1
   shopManager: {fileID: 249567942}
 --- !u!114 &249567942
@@ -29213,7 +29213,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -415, y: -211}
+  m_AnchoredPosition: {x: 189, y: -278}
   m_SizeDelta: {x: 30, y: 10}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1415127453

@@ -17,8 +17,8 @@ MonoBehaviour:
   minDamage: 50
   maxDamage: 100
   pierce: 3
-  critChance: 20
-  critMult: 0
+  critChance: 5
+  critMult: 20
   projectileLifetime: 5
   projectileAmount: 1
   inaccuracy: 0

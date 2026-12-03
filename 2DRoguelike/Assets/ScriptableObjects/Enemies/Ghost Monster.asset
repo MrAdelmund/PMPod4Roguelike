@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySO
   enemyName: 
   sprite: {fileID: 7482667652216324306, guid: 99f5d24a9711c9c469c801666f8d7b0a, type: 3}
-  maxHealth: 600000
+  maxHealth: 6000
   moveSpeed: 20
   damage: 20
   spawnWeight: 4
-  enemyPrefab: {fileID: 1600083665875555750, guid: 1621209253604a44c89ac610cb6c4d97, type: 3}
+  enemyPrefab: {fileID: 7642310401721790580, guid: 1621209253604a44c89ac610cb6c4d97, type: 3}
   behaviorPrefab: {fileID: 0}
