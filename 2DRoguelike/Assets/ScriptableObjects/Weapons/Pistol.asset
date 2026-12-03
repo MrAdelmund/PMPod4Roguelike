@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponName: Pistol
   sprite: {fileID: 21300000, guid: cafa751f74b8a0141a8fda3a45e462eb, type: 3}
-  minDamage: 45
-  maxDamage: 55
+  minDamage: 10
+  maxDamage: 20
   pierce: 1
-  critChance: 10
-  critMult: 2
+  critChance: 20
+  critMult: 5
   projectileLifetime: 3
   projectileAmount: 1
   inaccuracy: 0.05

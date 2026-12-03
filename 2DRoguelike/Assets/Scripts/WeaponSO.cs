@@ -31,4 +31,5 @@ public class WeaponSO : ScriptableObject
     public Projectile projectilePrefab;
     public Sprite projectileSprite;
     public GameObject explosionPrefab;
+    internal Vector2 projectileSpeed;
 }

@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponName: Boulder
   sprite: {fileID: -5177388603050735206, guid: 71ebafeef3c03457483266a33ab2b270, type: 3}
-  minDamage: 150
-  maxDamage: 200
+  minDamage: 20
+  maxDamage: 50
   pierce: 100
-  critChance: 10
-  critMult: 1.5
+  critChance: 200
+  critMult: 20
   projectileLifetime: 5
   projectileAmount: 1
   inaccuracy: 0

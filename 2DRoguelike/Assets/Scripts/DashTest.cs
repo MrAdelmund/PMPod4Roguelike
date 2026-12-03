@@ -22,6 +22,7 @@ public class EnemyDashAddon : MonoBehaviour
     private IAstarAI ai;
     private SpriteRenderer spriteRenderer;
     private Color originalColor;
+    public Color dashWarningColor;
 
     private bool isDashing = false;
     private bool canDash = true;
@@ -67,7 +68,7 @@ public class EnemyDashAddon : MonoBehaviour
         Vector2 dashDirection = (target.position - transform.position).normalized;
 
         // 2. Telegraph warning
-        if (spriteRenderer != null) spriteRenderer.color = Color.red;
+        if (spriteRenderer != null) spriteRenderer.color = dashWarningColor;
         yield return new WaitForSeconds(telegraphTime);
         if (spriteRenderer != null) spriteRenderer.color = originalColor;
 

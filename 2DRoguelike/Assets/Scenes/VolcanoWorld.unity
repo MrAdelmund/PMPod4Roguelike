@@ -35514,6 +35514,8 @@ MonoBehaviour:
   playerStats: {fileID: 0}
   weaponController: {fileID: 0}
   playerInventory: {fileID: 0}
+  playerCanvas: {fileID: 0}
+  upgradeCanvas: {fileID: 0}
 --- !u!4 &249567936
 Transform:
   m_ObjectHideFlags: 0
@@ -35544,19 +35546,18 @@ MonoBehaviour:
   spawnRate: 0
   spawnRadius: 10
   tier1Enemies:
-  - {fileID: 11400000, guid: 5431cb2c6c3ec5e4998ebf189c34e76f, type: 2}
+  - {fileID: 11400000, guid: 8184f412ca8f0b94e8cda784ad932819, type: 2}
   tier2Enemies:
-  - {fileID: 11400000, guid: 2aaa94a1deaaf4f4da6bdddeb1f73eb9, type: 2}
+  - {fileID: 11400000, guid: 712d8b771187e714ca7294e06b83714b, type: 2}
   tier3Enemies:
-  - {fileID: 11400000, guid: 2aaa94a1deaaf4f4da6bdddeb1f73eb9, type: 2}
-  orkBossSO: {fileID: 11400000, guid: 84877dc7877bb35498dd9dfecbf674f1, type: 2}
-  orkBossSO_V2: {fileID: 11400000, guid: 3008cffd1cdeb0942ab33258b6821279, type: 2}
+  - {fileID: 11400000, guid: 46a032e0feeab7d48973769acd08fad4, type: 2}
+  BossSO: {fileID: 0}
   currentWave: 1
   tier2StartWave: 3
-  tier3StartWave: 7
-  bossWaves: 0a00000014000000i
-  player: {fileID: 0}
-  spawnPos: {fileID: 1550878520}
+  tier3StartWave: 4
+  bossWaves: 05000000i
+  player: {fileID: 736995644}
+  spawnPos: {fileID: 1550878519}
   boss: 0
 --- !u!114 &249567938
 MonoBehaviour:
@@ -35594,7 +35595,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe16f5c9ce5802740a5f3c9a1fbf15ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerXP: {fileID: 0}
+  playerXP: {fileID: 736995648}
   upgradeManager: {fileID: 249567938}
 --- !u!114 &249567941
 MonoBehaviour:
@@ -35623,9 +35624,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627ff89bef2cfca4e93d7467e8ed1a70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerCurrency: {fileID: 0}
-  weaponInventory: {fileID: 0}
-  playerStats: {fileID: 0}
+  playerCurrency: {fileID: 736995645}
+  weaponInventory: {fileID: 736995646}
+  playerStats: {fileID: 736995652}
+  projectile: {fileID: 11400000, guid: 2eb0488f60ef6e047ba4553fd122a443, type: 2}
   shopPanel: {fileID: 690663431}
   statContainer: {fileID: 1214575526}
   weaponContainer: {fileID: 1725838751}
@@ -36818,7 +36820,6 @@ MonoBehaviour:
   moveSpeed: 10
   groundAcceleration: 50
   iceAcceleration: 6
-  maxHealth: 100
   burnDamage: 10
   burnInterval: 0.5
 --- !u!50 &736995651
@@ -36864,10 +36865,14 @@ MonoBehaviour:
   currentHealth: 100
   maxHealth: 100
   moveSpeed: 9.8798796e+17
-  damageMultiplier: 9.87988e+22
-  regenInterval: 9.87979e+16
-  regenAmount: 9.879788e+17
-  regenTimer: 9.879898e+15
+  damageMultiplier: 1
+  regenInterval: 5
+  regenAmount: 5
+  critChance: 0
+  critMult: 0
+  regenTimer: 5
+  shotSpeed: 0
+  goldBoost: 0
 --- !u!212 &736995653
 SpriteRenderer:
   serializedVersion: 3

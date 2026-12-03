@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponName: Sniper
   sprite: {fileID: 21300000, guid: f70acc0460cd4a74480b1c9f8057c5e3, type: 3}
-  minDamage: 245
-  maxDamage: 255
+  minDamage: 50
+  maxDamage: 100
   pierce: 3
-  critChance: 33.333332
-  critMult: 2
+  critChance: 20
+  critMult: 0
   projectileLifetime: 5
   projectileAmount: 1
   inaccuracy: 0

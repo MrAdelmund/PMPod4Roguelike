@@ -1,4 +1,5 @@
 using JetBrains.Annotations;
+using System;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
@@ -30,5 +31,9 @@ public class PlayerMovement : MonoBehaviour
         // 3. Move the player using physics (runs on a fixed timer)
         rb.linearVelocity = movement * moveSpeed;
     }
-    
+
+    internal void ApplySlow(SlowData slowEffect)
+    {
+        throw new NotImplementedException();
+    }
 }
