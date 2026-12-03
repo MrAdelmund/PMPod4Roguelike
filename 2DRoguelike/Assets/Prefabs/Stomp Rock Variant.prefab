@@ -64,6 +64,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Stomp Rock Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 7566578653809691892, guid: e9b507e31a8af3a4f81a2b3907afb684, type: 3}
+      propertyPath: damageNumberPrefab
+      value: 
+      objectReference: {fileID: 7900857873511993130, guid: d5987beb61f99884880fbc2978bdcbc6, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

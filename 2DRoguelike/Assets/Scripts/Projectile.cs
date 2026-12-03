@@ -43,7 +43,7 @@ public class Projectile : MonoBehaviour
         direction.y += Random.Range(-inaccuracy, inaccuracy);
         GetComponent<SpriteRenderer>().sprite = projectileSprite;
         GetComponent<Transform>().localScale = new Vector3(FinalSize, FinalSize, 1);
-        GetComponent<Rigidbody2D>().velocity = direction.normalized * FinalSpeed;
+        GetComponent<Rigidbody2D>().linearVelocity = direction.normalized * FinalSpeed;
     }
     void Start()
     {
@@ -57,6 +57,7 @@ public class Projectile : MonoBehaviour
     }
     void OnTriggerEnter2D(Collider2D other)
     {
+        
         Enemy enemy = other.GetComponent<Enemy>();
         if (enemy != null)
         {
@@ -84,6 +85,10 @@ public class Projectile : MonoBehaviour
             {
                 Destroy(gameObject);
             }
+        }
+        if (other.tag == "Wall")
+        {
+            Destroy(gameObject);
         }
     }
 }

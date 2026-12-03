@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: e881a4b61dc9bd247992b1f7b42b1a0c
+  - enabled: 1
     path: Assets/Scenes/Original.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
@@ -14,4 +17,19 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/HeberTestScene2.unity
     guid: 34f954933e9811d41af5ceef0f8fe8ac
+  - enabled: 1
+    path: Assets/Scenes/FirstWorld.unity
+    guid: 58936e7e5b8242b4d8acf3bcc91740ed
+  - enabled: 1
+    path: Assets/Scenes/SnowWorld.unity
+    guid: ccd94e8bd9008e94b99be11b1183d57d
+  - enabled: 1
+    path: Assets/Scenes/StoneWorld.unity
+    guid: 1336cd9e552910a42a8472d46fa87433
+  - enabled: 1
+    path: Assets/Scenes/VolcanoWorld.unity
+    guid: 747c6f0b070d416489be3606f3e6e7b6
+  - enabled: 1
+    path: Assets/Scenes/DarkWorld.unity
+    guid: 94129cd201c2dba48bd73e4f0daaa5b7
   m_configObjects: {}

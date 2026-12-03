@@ -201,7 +201,7 @@ MonoBehaviour:
   manualDebugFloorRoof: 0
   showSearchTree: 0
   unwalkableNodeDebugSize: 0.3
-  logPathResults: 1
+  logPathResults: 0
   maxNearestNodeDistance: 100
   scanOnStartup: 1
   fullGetNearestSearch: 0
@@ -220,7 +220,7 @@ MonoBehaviour:
   heuristic: 2
   heuristicScale: 1
   threadCount: 1
-  maxFrameTime: 1
+  maxFrameTime: 10
   batchGraphUpdates: 0
   graphUpdateBatchingInterval: 0.2
   euclideanEmbedding:
@@ -678,9 +678,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   startingClass: {fileID: 11400000, guid: 2bcbeb8194846ad44ad4be7b36970614, type: 2}
-  playerStats: {fileID: 0}
-  weaponController: {fileID: 0}
-  playerInventory: {fileID: 0}
+  playerStats: {fileID: 891337165}
+  weaponController: {fileID: 891337162}
+  playerInventory: {fileID: 891337159}
+  playerCanvas: {fileID: 1219181526}
+  upgradeCanvas: {fileID: 1280850426}
 --- !u!4 &249567936
 Transform:
   m_ObjectHideFlags: 0
@@ -746,7 +748,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89b1aec5596e2b94eaffc0715b466334, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  roundDuration: Infinity
+  roundDuration: 1
   currentWave: 1
   shopManager: {fileID: 249567942}
 --- !u!114 &249567942
@@ -764,6 +766,7 @@ MonoBehaviour:
   playerCurrency: {fileID: 891337158}
   weaponInventory: {fileID: 891337159}
   playerStats: {fileID: 891337165}
+  projectile: {fileID: 0}
   shopPanel: {fileID: 690663431}
   statContainer: {fileID: 1214575526}
   weaponContainer: {fileID: 1725838751}
@@ -820,7 +823,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00eb00d266b16ee408be7b154e039232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  spawnRate: 0
+  spawnRate: 1
   spawnRadius: 70
   tier1Enemies:
   - {fileID: 11400000, guid: f9ccb9a95844ef74faa19bcb70c072b1, type: 2}
@@ -834,7 +837,7 @@ MonoBehaviour:
   tier3StartWave: 4
   bossWaves: 05000000i
   player: {fileID: 891337157}
-  spawnPos: {fileID: 1658815518}
+  spawnPos: {fileID: 1658815517}
   boss: 0
 --- !u!1 &326136217
 GameObject:
@@ -2513,7 +2516,11 @@ MonoBehaviour:
   damageMultiplier: 1
   regenInterval: 10
   regenAmount: 10
+  critChance: 0
+  critMult: 0
   regenTimer: 10
+  shotSpeed: 0
+  goldBoost: 0
 --- !u!212 &891337166
 SpriteRenderer:
   serializedVersion: 3
@@ -3321,7 +3328,7 @@ GameObject:
   - component: {fileID: 1105221287}
   m_Layer: 0
   m_Name: Walls/Obstacles
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

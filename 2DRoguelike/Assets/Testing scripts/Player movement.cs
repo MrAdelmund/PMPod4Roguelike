@@ -28,7 +28,7 @@ public class PlayerMovement : MonoBehaviour
     private void FixedUpdate()
     {
         // 3. Move the player using physics (runs on a fixed timer)
-        rb.velocity = movement * moveSpeed;
+        rb.linearVelocity = movement * moveSpeed;
     }
     
 }

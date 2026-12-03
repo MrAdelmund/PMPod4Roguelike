@@ -16,7 +16,6 @@ public class WeaponController : MonoBehaviour
     {
         stats = GetComponent<PlayerStats>();
     }
-
     void Update()
     {
         for (int i = 0; i < equippedWeapons.Count; i++)

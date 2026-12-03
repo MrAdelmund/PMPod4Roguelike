@@ -11,8 +11,6 @@ public class Enemy : MonoBehaviour
 {
     public static List<Enemy> ActiveEnemies = new List<Enemy>();
     IAstarAI ai;
-    private EnemySO data;
-
     public EnemySO data;
     private EnemyBehavior behavior;
     public float currentHealth;
@@ -139,11 +137,12 @@ public class Enemy : MonoBehaviour
     void OnTriggerEnter2D(Collider2D other)
     { 
         PlayerStats player = other.GetComponent<PlayerStats>();
-        Debug.Log("foo");
+        //Debug.Log("foo");
 
         if (player != null && behavior == null)
         {
-            Debug.Log("bar");
+            //Debug.Log("bar");
+
             player.TakeDamage(data.damage);
         }
     }
