@@ -657,10 +657,11 @@ GameObject:
   - component: {fileID: 7836983546104004048}
   - component: {fileID: -2535866740677769064}
   - component: {fileID: -440999425489363375}
-  - component: {fileID: 1600083665875555750}
   - component: {fileID: -2613690544174272391}
   - component: {fileID: 18561302693050157}
   - component: {fileID: 851808778994358287}
+  - component: {fileID: 7642310401721790580}
+  - component: {fileID: 9052507041989244143}
   m_Layer: 0
   m_Name: Ghost Creature
   m_TagString: Untagged
@@ -848,27 +849,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &1600083665875555750
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7515975797693117329}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 16f9c49b24add614fa937dcf61044346, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  data: {fileID: 0}
-  currentHealth: 0
-  iTime: 0
-  iTimeDuration: 1
-  xpOrbPrefab: {fileID: 0}
-  damageNumberPrefab: {fileID: 7900857873511993130, guid: d5987beb61f99884880fbc2978bdcbc6, type: 3}
-  xpValue: 1
-  goldValue: 1
-  goldOrbPrefab: {fileID: 0}
 --- !u!114 &-2613690544174272391
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -950,6 +930,44 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &7642310401721790580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7515975797693117329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60f3e2b100642734ebeb50dcd7d0afd7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  data: {fileID: 0}
+  currentHealth: 0
+  iTime: 0
+  iTimeDuration: 1
+  xpOrbPrefab: {fileID: 0}
+  damageNumberPrefab: {fileID: 7900857873511993130, guid: d5987beb61f99884880fbc2978bdcbc6, type: 3}
+  xpValue: 1
+  goldValue: 1
+  goldOrbPrefab: {fileID: 0}
+--- !u!114 &9052507041989244143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7515975797693117329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e36fa560fb365334db0fbdc18a2f0193, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnOnDeathAddon
+  prefabToSpawn: {fileID: 3920073468901378301, guid: c3ed1aed5394ecf47a05c09f5e8eb3a9, type: 3}
+  customSpawnPoint: {fileID: 0}
+  onDefeated:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &8095342200611763003
 GameObject:
   m_ObjectHideFlags: 0

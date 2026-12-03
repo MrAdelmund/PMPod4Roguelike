@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 2057639755500037036}
   - component: {fileID: 3602548828440927009}
   - component: {fileID: 8853869759760393397}
+  - component: {fileID: 6868855545249377054}
   m_Layer: 0
   m_Name: Dash Ghosts
   m_TagString: Untagged
@@ -250,7 +251,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 628421699407564312}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 16f9c49b24add614fa937dcf61044346, type: 3}
+  m_Script: {fileID: 11500000, guid: 60f3e2b100642734ebeb50dcd7d0afd7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   data: {fileID: 0}
@@ -282,3 +283,24 @@ MonoBehaviour:
   overrideBaseDamage: 1
   customDashDamage: 20
   dashWarningColor: {r: 0.36879456, g: 0, b: 0.6320754, a: 1}
+--- !u!114 &6868855545249377054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 628421699407564312}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60f3e2b100642734ebeb50dcd7d0afd7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  data: {fileID: 0}
+  currentHealth: 0
+  iTime: 0
+  iTimeDuration: 1
+  xpOrbPrefab: {fileID: 0}
+  damageNumberPrefab: {fileID: 0}
+  xpValue: 1
+  goldValue: 1
+  goldOrbPrefab: {fileID: 0}
